@@ -2,7 +2,7 @@
   <nav class="navbar">
     <!-- Logo -->
     <div class="logo">
-      <img src="@/assets/MAIN_LG.png" alt="Kelan Security Logo" class="logo-img" />
+      <img src="@/assets/logo.png" alt="Kelan Security Logo" class="logo-img" />
       <span class="logo-text">KELAN SECURITY</span>
     </div>
 
