@@ -15,7 +15,7 @@
           </div>
           <h2 class="display-sm text-main">Kelan Security</h2>
           <p class="desc">
-            We believe that network security must transition from reactive post-handshake inspections to proactive, kernel-level enforcement. Founded in India by Tanush, Kelan Security is dedicated to creating open-source, resilient transport layer tools. By embedding agentic intelligence directly within system drivers, we empower modern infrastructure to deflect breaches before they reach userland.
+            We believe vulnerability scanning has an accuracy problem, not a coverage problem. Every scanner can match a CVE string to a dependency; almost none can tell you whether that vulnerable code path is actually reachable in your system. Founded in India by Tanush, Kelan Security builds across three pillars — cybersecurity, AI, and Web3 security — starting with kelan scan: an agentic scanner that verifies exploitability with a real knowledge graph before any model reasons about severity or fix. It's built on infrastructure we'd already designed and benchmarked at the kernel level, not written from scratch for a demo.
           </p>
           <div class="founder-sig mono mt-lg">
             <span>— Tanush, Founder</span>
@@ -36,22 +36,22 @@
           </div>
         </div>
 
-        <!-- Right: About AITP Product -->
+        <!-- Right: About Kelan Scan -->
         <div class="about-card glass-panel reveal" style="transition-delay: 0.2s;">
           <div class="card-badge mono">
             <svg class="badge-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>
-            <span class="badge-text">Our Protocol</span>
+            <span class="badge-text">KELAN SCAN</span>
           </div>
-          <h2 class="display-sm text-main">Agentic Intelligent Transport Protocol (AITP)</h2>
+          <h2 class="display-sm text-main">Kelan Scan</h2>
           <p class="desc">
-            AITP is a ground-up transport protocol engineered in Rust that fuses cryptographic identities (Ed25519) with real-time intent checks. By operating at the OS driver level via eBPF XDP, AITP stops unauthenticated or malicious packets in under 1 microsecond. Session trust is continuously assessed using local model pipelines (like Nvidia Nemotron) ensuring that only legitimate requests ever touch your network stack.
+            An agentic vulnerability scanner that separates finding a threat from proving it. kelan scan clones your repo, builds a real knowledge graph of what calls what, and checks whether a candidate CVE is actually reachable from an entrypoint — deterministically — before an LLM ever reasons about exploitability or writes a fix. Every model in the loop runs locally. No cloud, no data leaves your machine.
           </p>
           <div class="aitp-specs mono mt-lg">
-            <span class="spec-badge">eBPF / XDP</span>
-            <span class="spec-badge">Rust Core</span>
-            <span class="spec-badge">Sub-µs Kill</span>
+            <span class="spec-badge">LangGraph</span>
+            <span class="spec-badge">Knowledge Graph</span>
+            <span class="spec-badge">Local LLM Only</span>
           </div>
         </div>
       </div>
@@ -72,8 +72,6 @@ const stats = [
   { val: '1', label: 'FOUNDER' },
   { val: '6+', label: 'MONTHS OF R&D' },
   { val: 'IN', label: 'LOCATED IN INDIA' },
-  { val: 'RUST', label: 'CORE LANGUAGE' },
-  { val: '131+', label: 'TESTS PASSING' },
 ]
 </script>
 
@@ -222,7 +220,7 @@ const stats = [
 
 .about-stats-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   margin-top: 48px;
 }
