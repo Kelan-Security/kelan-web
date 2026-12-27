@@ -15,10 +15,10 @@
           </div>
           <h2 class="display-sm text-main">Kelan Security</h2>
           <p class="desc">
-            We believe vulnerability scanning has an accuracy problem, not a coverage problem. Every scanner can match a CVE string to a dependency; almost none can tell you whether that vulnerable code path is actually reachable in your system. Founded in India by Tanush, Kelan Security builds across three pillars — cybersecurity, AI, and Web3 security — starting with kelan scan: an agentic scanner that verifies exploitability with a real knowledge graph before any model reasons about severity or fix. It's built on infrastructure we'd already designed and benchmarked at the kernel level, not written from scratch for a demo.
+            We believe vulnerability scanning has an accuracy and trust problem, not a coverage problem. Matching CVE strings to dependencies without proving reachability produces noise, and sending proprietary code to a vendor cloud breaks sovereignty and compliance requirements. Kelan Security builds closed-source, commercially licensed security software designed to run on-premise on your own hardware — with deterministic call-graph verdicts, local-model triage, and explicit per-finding verification provenance.
           </p>
           <div class="founder-sig mono mt-lg">
-            <span>— Tanush, Founder</span>
+            <span>— Tanush Jain, Founder</span>
             <span class="social-links">
               <a href="https://www.linkedin.com/in/tanush-jain-17601321a/" target="_blank" class="social-link" aria-label="LinkedIn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -27,31 +27,26 @@
                   <circle cx="4" cy="4" r="2"/>
                 </svg>
               </a>
-              <a href="https://github.com/Tanush-Jain" target="_blank" class="social-link" aria-label="GitHub">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                </svg>
-              </a>
             </span>
           </div>
         </div>
 
-        <!-- Right: About Kelan Scan -->
+        <!-- Right: Deployment Model -->
         <div class="about-card glass-panel reveal" style="transition-delay: 0.2s;">
           <div class="card-badge mono">
             <svg class="badge-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>
-            <span class="badge-text">KELAN SCAN</span>
+            <span class="badge-text">LICENSING &amp; DEPLOYMENT</span>
           </div>
-          <h2 class="display-sm text-main">Kelan Scan</h2>
+          <h2 class="display-sm text-main">On-Premise, Commercial</h2>
           <p class="desc">
-            An agentic vulnerability scanner that separates finding a threat from proving it. kelan scan clones your repo, builds a real knowledge graph of what calls what, and checks whether a candidate CVE is actually reachable from an entrypoint — deterministically — before an LLM ever reasons about exploitability or writes a fix. Every model in the loop runs locally. No cloud, no data leaves your machine.
+            Kelan Enterprise is closed-source, commercially licensed software — not open-source. Customers self-host it directly on their own hardware, including isolated and air-gapped networks. Local-model triage is model-agnostic, so you keep full control over hardware, models, and data residency without vendor lock-in.
           </p>
           <div class="aitp-specs mono mt-lg">
-            <span class="spec-badge">LangGraph</span>
-            <span class="spec-badge">Knowledge Graph</span>
-            <span class="spec-badge">Local LLM Only</span>
+            <span class="spec-badge">On-Premise</span>
+            <span class="spec-badge">Model-Agnostic</span>
+            <span class="spec-badge">Commercial License</span>
           </div>
         </div>
       </div>

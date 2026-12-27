@@ -10,7 +10,7 @@
     <!-- Content -->
     <div class="hero-content">
       <div class="hero-text-container">
-        <SectionBadge text="AITP Security Gateway">
+        <SectionBadge text="On-Premise Security Platform">
           <template #icon>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -21,22 +21,23 @@
         </SectionBadge>
         
         <h1 class="hero-headline display-xl">
-          <span class="line">The Network</span>
-          <span class="line accent">Has a Brain</span>
-          <span class="line dim">Now.</span>
+          <span class="line">Your Code</span>
+          <span class="line accent">Shouldn't Leave</span>
+          <span class="line dim">Your Hardware.</span>
         </h1>
 
         <p class="hero-desc">
-          Automated Threat Detection and Response driven by Agentic AI and eBPF. 
-          <span class="text-green">10x Faster isolation.</span>
+          Cloud-based security tools send your code and traffic metadata to a third-party vendor.
+          For regulated, air-gapped, or sovereignty-conscious organizations,
+          <span class="text-green">that is disqualifying on its own.</span>
         </p>
 
         <div class="hero-actions">
-          <GlowButton label="Get started" variant="solid" @click="scrollToDocs" />
-          <a href="https://github.com/Tanush-Jain/kelan"
-             target="_blank"
-             class="hero-link mono">
-            ↗ View on GitHub
+          <GlowButton label="Request access" variant="solid" @click="scrollToContact" />
+          <a href="#realization"
+             class="hero-link mono"
+             @click.prevent="scrollToRealization">
+            ↓ See the approach
           </a>
         </div>
       </div>
@@ -62,8 +63,11 @@ import GlowButton from '@/components/ui/GlowButton.vue'
 import ParticleOrb from './ParticleOrb.vue'
 import ParticleCanvas from '@/components/ui/ParticleCanvas.vue'
 
-const scrollToDocs = () => {
-  document.getElementById('docs')?.scrollIntoView({ behavior: 'smooth' })
+const scrollToContact = () => {
+  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+}
+const scrollToRealization = () => {
+  document.getElementById('realization')?.scrollIntoView({ behavior: 'smooth' })
 }
 </script>
 

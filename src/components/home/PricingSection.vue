@@ -4,103 +4,80 @@
     <div class="container">
       <div class="text-center">
         <h2 class="section-title">
-          Transparent pricing.<br>
-          <span style="color:var(--green-primary);">Start free. Scale with confidence.</span>
+          Commercial licensing.<br>
+          <span style="color:var(--green-primary);">Deployed on your hardware.</span>
         </h2>
         <p class="section-sub">
-          Every tier includes Ed25519 identity verification, Gemini 2.5 trust evaluation,
-          and Sentinel continuous monitoring. No hidden costs. No lock-in.
+          Kelan Enterprise is closed-source, commercially licensed software for organizations that
+          require on-premise control, local-model triage, and explicit verification provenance.
         </p>
       </div>
 
       <div class="pricing-grid">
-        <!-- FREE / OPEN SOURCE -->
-        <div class="price-card glass-panel">
-          <div class="price-tier-label">FREE & OPEN SOURCE</div>
-          <div class="price-amount">$0</div>
-          <div class="price-inr">₹0 / forever</div>
-          <div class="price-desc">
-            Full source code on GitHub. Self-host with local AI models for free.
-            Perfect for developers, researchers, and security teams evaluating Kelan.
-          </div>
-          <div class="price-features">
-            <div class="price-feat">● Up to 5 nodes</div>
-            <div class="price-feat">● SQLite database</div>
-            <div class="price-feat">● Local AI model support (free)</div>
-            <div class="price-feat">● Sentinel monitoring</div>
-            <div class="price-feat">● Community support (GitHub Issues)</div>
-            <div class="price-feat" style="color:#6B7A6B;">○ Non-commercial use (BSL 1.1)</div>
-          </div>
-          <a href="https://github.com/Tanush-Jain/kelan"
-             target="_blank" rel="noopener noreferrer"
-             class="price-btn price-btn-outline">
-            View on GitHub →
-          </a>
-        </div>
-
         <!-- STARTUP -->
         <div class="price-card glass-panel">
           <div class="price-tier-label">STARTUP</div>
-          <div class="price-amount">$499</div>
-          <div class="price-inr">₹41,500 / month</div>
+          <div class="price-amount">Custom</div>
+          <div class="price-inr">Commercial license</div>
           <div class="price-desc">
-            Commercial license for growing teams. Personal AI model integration (either API-based or local running), Postgres support, webhooks, and email support included.
+            On-premise deployment for growing security teams that need reachability-aware scanning
+            and local-model triage without sending code to a vendor cloud.
           </div>
           <div class="price-features">
-            <div class="price-feat">● Up to 50 nodes</div>
-            <div class="price-feat">● PostgreSQL support</div>
-            <div class="price-feat">● Personal/custom AI model integration</div>
-            <div class="price-feat">● Sentinel + Threat agent</div>
-            <div class="price-feat">● Webhook integrations</div>
-            <div class="price-feat">● Email support (48h SLA)</div>
+            <div class="price-feat">● On-premise self-hosted deployment</div>
+            <div class="price-feat">● Reachability-aware scanning</div>
+            <div class="price-feat">● Synced intelligence store (9 sources)</div>
+            <div class="price-feat">● Model-agnostic local-model triage</div>
+            <div class="price-feat">● Explicit verification provenance</div>
+            <div class="price-feat">● Email support</div>
           </div>
-          <a href="mailto:team@kelan.io?subject=Startup plan inquiry"
+          <a href="mailto:kelansecurity@gmail.com?subject=Startup plan inquiry"
              class="price-btn price-btn-outline">
-            Contact us →
+            Request access →
           </a>
         </div>
 
         <!-- ENTERPRISE — featured -->
         <div class="price-card glass-panel price-card-featured">
-          <div class="price-featured-badge">MOST POPULAR</div>
-          <div class="price-tier-label" style="color:var(--green-primary);">ENTERPRISE</div>
-          <div class="price-amount">$2,000</div>
-          <div class="price-inr">₹1,66,500 / month</div>
+          <div class="price-featured-badge">ENTERPRISE</div>
+          <div class="price-tier-label" style="color:var(--green-primary);">ENTERPRISE + PRO</div>
+          <div class="price-amount">Custom</div>
+          <div class="price-inr">Annual license</div>
           <div class="price-desc">
-            Unlimited scale. Nvidia Nemotron implementation for best yielding results, quick actions, and real-time displays. Air-gap mode, SSO, and a dedicated customer success manager.
+            Full platform for regulated and fintech teams, including Kelan Pro's reviewed, signed
+            eBPF/XDP rule library with simulation-first approval, kill switch, and audit log.
           </div>
           <div class="price-features">
-            <div class="price-feat" style="color:var(--green-primary);">● Unlimited nodes</div>
-            <div class="price-feat" style="color:var(--green-primary);">● Nvidia Nemotron integration</div>
-            <div class="price-feat" style="color:var(--green-primary);">● PostgreSQL + air-gap mode</div>
-            <div class="price-feat" style="color:var(--green-primary);">● SSO (SAML / OIDC)</div>
-            <div class="price-feat" style="color:var(--green-primary);">● Custom retention policies</div>
-            <div class="price-feat" style="color:var(--green-primary);">● Priority support (4h SLA)</div>
+            <div class="price-feat" style="color:var(--green-primary);">● Everything in Startup</div>
+            <div class="price-feat" style="color:var(--green-primary);">● Kelan Pro signed eBPF/XDP rule library</div>
+            <div class="price-feat" style="color:var(--green-primary);">● Simulation-first, human-approved promotion</div>
+            <div class="price-feat" style="color:var(--green-primary);">● Kill switch &amp; audit logging</div>
+            <div class="price-feat" style="color:var(--green-primary);">● Air-gapped deployment support</div>
+            <div class="price-feat" style="color:var(--green-primary);">● Direct engineering onboarding</div>
           </div>
-          <a href="mailto:team@kelan.io?subject=Enterprise plan inquiry"
+          <a href="mailto:kelansecurity@gmail.com?subject=Enterprise plan inquiry"
              class="price-btn price-btn-primary">
-             Contact us →
+             Contact sales →
           </a>
         </div>
 
         <!-- DEFENSE -->
         <div class="price-card glass-panel">
-          <div class="price-tier-label">DEFENSE</div>
+          <div class="price-tier-label">REGULATED &amp; DEFENSE</div>
           <div class="price-amount">Custom</div>
-          <div class="price-inr">Annual contract</div>
+          <div class="price-inr">Dedicated agreement</div>
           <div class="price-desc">
-            Full air-gap deployment, custom agentic models integration (Nvidia Nemotron, etc.), FIPS 140-2 compliance, and source code escrow.
+            Tailored on-premise and isolated-network deployments with formal review workflows,
+            custom procurement terms, and direct support.
           </div>
           <div class="price-features">
-            <div class="price-feat">● Unlimited nodes</div>
-            <div class="price-feat">● Full air-gap (local LLM)</div>
-            <div class="price-feat">● Nvidia Nemotron & agentic model support</div>
-            <div class="price-feat">● FIPS 140-2 compliance mode</div>
-            <div class="price-feat">● Clearance-level enforcement</div>
-            <div class="price-feat">● Source code escrow</div>
-            <div class="price-feat">● Dedicated deployment support</div>
+            <div class="price-feat">● Full air-gapped operation</div>
+            <div class="price-feat">● Hardware-isolated local inference</div>
+            <div class="price-feat">● Custom governance &amp; audit requirements</div>
+            <div class="price-feat">● Dedicated deployment engineering</div>
+            <div class="price-feat">● Procurement &amp; licensing support</div>
           </div>
-          <a href="mailto:team@kelan.io?subject=Defense deployment inquiry"
+          <a href="mailto:kelansecurity@gmail.com?subject=Defense deployment inquiry"
              class="price-btn price-btn-outline">
             Talk to us →
           </a>
@@ -110,10 +87,10 @@
       <!-- Pilot offer -->
       <div class="pilot-strip glass-panel">
         <div>
-          <div class="pilot-title">Not ready to commit? Run a free 90-day Enterprise pilot.</div>
-          <div class="pilot-sub">Full Enterprise features. No credit card required. We help you set it up.</div>
+          <div class="pilot-title">Evaluating Kelan for your organization?</div>
+          <div class="pilot-sub">Contact us to scope an on-premise pilot deployment on your own hardware.</div>
         </div>
-        <a href="#contact" class="price-btn price-btn-primary">
+        <a href="mailto:kelansecurity@gmail.com?subject=On-premise pilot inquiry" class="price-btn price-btn-primary">
           Request pilot →
         </a>
       </div>
@@ -130,7 +107,7 @@
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   max-width: 1300px;
   margin: 0 auto;

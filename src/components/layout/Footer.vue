@@ -17,47 +17,47 @@ const scrollTo = (id: string) => {
         <!-- Brand & Status -->
         <div class="footer-brand">
           <div class="logo">
-            <img src="@/assets/logo.png" alt="Kelan Security Logo" class="logo-img" />
+            <img src="@/assets/Oi.gif" alt="Kelan Security Logo" class="logo-img" />
             <span class="logo-text">KELAN SECURITY</span>
           </div>
-          <p class="tagline">The Network Has a Brain Now.</p>
+          <p class="tagline">On-premise security intelligence. Built for control and auditability.</p>
           
           <!-- Live Operational Status Indicator -->
           <div class="status-indicator">
             <span class="status-dot"></span>
-            <span class="status-text mono">All systems operational</span>
+            <span class="status-text mono">Closed-source · Commercial License</span>
           </div>
         </div>
 
-        <!-- Column 1: Protocol -->
+        <!-- Column 1: Platform -->
         <div class="footer-col">
-          <h4 class="col-title mono">PROTOCOL</h4>
+          <h4 class="col-title mono">PLATFORM</h4>
           <ul class="col-links">
-            <li><a href="#threat-demo" @click.prevent="scrollTo('threat-demo')">AITP Gateway</a></li>
-            <li><a href="#sentinel" @click.prevent="scrollTo('sentinel')">eBPF Sentinel</a></li>
-            <li><a href="#product" @click.prevent="scrollTo('product')">Core Engine</a></li>
-            <li><a href="https://github.com/Tanush-Jain/kelan" target="_blank" rel="noopener noreferrer">Open Source ↗</a></li>
+            <li><a href="#realization" @click.prevent="scrollTo('realization')">On-Premise Approach</a></li>
+            <li><a href="#product" @click.prevent="scrollTo('product')">Scanning &amp; Intel</a></li>
+            <li><a href="#enforcement" @click.prevent="scrollTo('enforcement')">Kelan Pro (eBPF/XDP)</a></li>
+            <li><a href="#who-its-for" @click.prevent="scrollTo('who-its-for')">Who It's For</a></li>
           </ul>
         </div>
 
         <!-- Column 2: Explore -->
         <div class="footer-col">
-          <h4 class="col-title mono">EXPLORE</h4>
+          <h4 class="col-title mono">COMPANY</h4>
           <ul class="col-links">
-            <li><a href="#hero" @click.prevent="scrollTo('hero')">Home</a></li>
-            <li><a href="#product" @click.prevent="scrollTo('product')">Product</a></li>
-            <li><a href="#about" @click.prevent="scrollTo('about')">About Us</a></li>
-            <li><a href="#docs" @click.prevent="scrollTo('docs')">Documentation</a></li>
+            <li><a href="#hero" @click.prevent="scrollTo('hero')">Overview</a></li>
+            <li><a href="#about" @click.prevent="scrollTo('about')">About Kelan</a></li>
+            <li><a href="#pricing" @click.prevent="scrollTo('pricing')">Licensing</a></li>
+            <li><a href="#docs" @click.prevent="scrollTo('docs')">Deployment</a></li>
           </ul>
         </div>
 
-        <!-- Column 3: Community -->
+        <!-- Column 3: Contact -->
         <div class="footer-col">
-          <h4 class="col-title mono">COMMUNITY</h4>
+          <h4 class="col-title mono">CONTACT</h4>
           <ul class="col-links">
-            <li><a href="https://github.com/Tanush-Jain/kelan" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></li>
-            <li><a href="https://github.com/Tanush-Jain/kelan/issues" target="_blank" rel="noopener noreferrer">Issue Tracker ↗</a></li>
-            <li><a href="mailto:kernalsecurity@gmail.com">Email Contact</a></li>
+            <li><a href="#contact" @click.prevent="scrollTo('contact')">Request Access</a></li>
+            <li><a href="mailto:kelansecurity@gmail.com">kelansecurity@gmail.com</a></li>
+            <li><a href="mailto:kelansecurity@gmail.com?subject=Security inquiry">Security Inquiries</a></li>
           </ul>
         </div>
       </div>

@@ -1,22 +1,23 @@
 <template>
-  <!-- PRODUCT SECTION -->
-  <section id="product" class="product-section section">
+  <!-- ENFORCEMENT LAYER SECTION (KELAN PRO) -->
+  <section id="enforcement" class="product-section section">
     <div class="container">
       <!-- Section label -->
       <div class="label-wrapper">
-        <span class="section-label">[ HOW IT WORKS ]</span>
+        <span class="section-label">[ KELAN PRO — ENFORCEMENT LAYER ]</span>
       </div>
       
       <h2 class="display-lg text-center reveal">
-        Every packet.<br>
-        <span class="text-green">Evaluated.</span> Decided. Enforced.
+        Reviewed rules.<br>
+        <span class="text-green">Simulation-first.</span> Human-approved.
       </h2>
       
       <p class="section-desc text-center reveal">
-        Not after the connection. Not after the handshake. Before your application processes a single byte.
+        A reviewed, signed library of kernel-level eBPF/XDP rules with a kill switch and audit log.
+        Validated in software today — real kernel-hardware validation is in progress.
       </p>
 
-      <!-- ── The Kill Chain flow -->
+      <!-- ── Rule Lifecycle flow -->
       <div class="kill-chain-wrapper reveal">
         <!-- Stage cards -->
         <div id="kill-chain" class="kill-chain-grid">
@@ -51,9 +52,9 @@
         </transition>
       </div>
 
-      <!-- ── Live terminal ticker -->
+      <!-- ── Rule promotion log preview -->
       <div class="terminal-container reveal">
-        <div class="terminal-header mono"> ● LIVE — kelan intelligence core </div>
+        <div class="terminal-header mono"> ● LIFECYCLE LOG — kelan pro (software validation mode) </div>
         <div class="terminal-ticker mono">
           <div v-for="(line, i) in tickerLines" :key="i" class="ticker-line">
             <span class="ticker-time">{{ line.time }}</span> 
@@ -83,38 +84,38 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 const selectedStage = ref<number | null>(null)
 
 const stages = [
-  { id: 1, label: 'ARRIVAL', icon: '📡', title: 'Packet arrives', desc: 'UDP packet hits the NIC. eBPF XDP fires before the kernel stack.' },
-  { id: 2, label: 'IDENTITY', icon: '🔑', title: 'Who are you?', desc: 'Ed25519 signature verified. EntityID = SHA-256(pubkey). No key, no session.' },
-  { id: 3, label: 'INTENT', icon: '📋', title: 'Why are you here?', desc: 'Signed intent declaration. ModelInference ≠ DataSync. Non-repudiable. Logged forever.' },
-  { id: 4, label: 'TRUST', icon: '🧠', title: 'Gemini decides', desc: 'Behavioural history. Peer reputation. Intent context. Score 0–255 in <5ms.' },
-  { id: 5, label: 'ENFORCE', icon: '⚡', title: 'XDP verdict', desc: 'Allow → permit map. Deny → XDP_DROP in <1μs. App never sees it.' },
+  { id: 1, label: 'SIGNED RULES', icon: '🔐', title: 'Signed library', desc: 'Reviewed, cryptographically signed eBPF/XDP rule library shipped with Kelan Pro.' },
+  { id: 2, label: 'SIMULATION', icon: '🧪', title: 'Simulate first', desc: 'Every rule runs in simulation before it can ever be promoted toward enforcement.' },
+  { id: 3, label: 'APPROVAL', icon: '👤', title: 'Human-approved', desc: 'No blind auto-promotion. An operator reviews findings and approves promotion explicitly.' },
+  { id: 4, label: 'KILL SWITCH', icon: '🛑', title: 'Kill switch', desc: 'Immediate rule rollback and disable path when operators need to halt enforcement.' },
+  { id: 5, label: 'AUDIT LOG', icon: '📋', title: 'Audit log', desc: 'Every simulation, approval, promotion, and rollback is recorded for review.' },
 ]
 
 const stageDetails: Record<number, any> = {
   1: { 
-    detailTitle: "Packet Arrival — XDP fires at the driver", 
-    code: `// Kernel BPF program — runs before TCP/IP stack\n#[xdp]\npub fn kernex_xdp(ctx: XdpContext) -> u32 {\n  let session_id = parse_aitp_session_id(&ctx)?;\n  match PERMIT_MAP.get(&session_id) {\n    Some(_) => xdp_action::XDP_PASS,   // ← allowed\n    None    => xdp_action::XDP_DROP,   // ← killed here\n  }\n}`, 
-    note: "This code runs inside the Linux kernel. Your application never sees denied packets." 
+    detailTitle: "Reviewed, Signed eBPF/XDP Rule Library", 
+    code: `// Rule artifact verification (conceptual)\nrule_id:   "xdp-policy-001"\nsigned_by: "kelan-release-key"\nstatus:    "reviewed"\ntarget:    "eBPF / XDP"`, 
+    note: "Rules are authored, reviewed, and signed before distribution. Unsigned rules are never accepted into the library." 
   },
   2: { 
-    detailTitle: "Identity Verification — Ed25519 challenge-response", 
-    code: `// Phase 2 of 5-phase handshake\nEntityID = SHA-256(Ed25519_PublicKey)\n// Private key stored in OS keystore (TPM/Keychain/Credential Manager)\n// Credential theft ≠ identity theft\n// If key doesn't match EntityID → AITP_REJECT immediately`, 
-    note: "32-byte stable identity. Survives IP changes, NAT traversal, network topology changes." 
+    detailTitle: "Simulation-First Validation", 
+    code: `// Validation workflow\n1. Load signed rule into software simulation\n2. Evaluate behavior without dropping live traffic\n3. Inspect match summary and false-positive risk\n4. Hold in staging until operator sign-off`, 
+    note: "Kelan Pro enforcement is validated in software today. Real kernel-hardware validation is currently in progress." 
   },
   3: { 
-    detailTitle: "Intent Declaration — cryptographically signed, non-repudiable", 
-    code: `pub enum IntentCode {\n  ModelInference   = 0x0001,  // +10 trust\n  DataSync         = 0x0002,  // +5  trust\n  ControlSignal    = 0x0003,  // -25 trust ⚠\n  FileTransfer     = 0x0006,  //  0  trust\n  Unknown          = 0x00FF,  // -40 trust ✗\n}\n// Signed by source entity private key\n// Logged to hash-chained audit record forever`, 
-    note: "An ML inference service that suddenly declares ControlSignal is immediately flagged." 
+    detailTitle: "Human-Approved Promotion", 
+    code: `// Promotion gate\nmode:         "simulation"\npromoted_by:  null   // requires human approval\nnext_action:  "review_and_approve"`, 
+    note: "An LLM never silently promotes a kernel rule to enforcement. A human operator signs off on every promotion." 
   },
   4: { 
-    detailTitle: "AI Trust Evaluation — Gemini 2.5 Flash in <5ms", 
-    code: `// Context sent to Gemini 2.5 Flash:\n{\n  "entity_id":           "a4f3c2b1...",\n  "entity_age_days":     312,\n  "intent":              "ModelInference",\n  "is_new_peer":         false,\n  "trust_score_baseline": 218.4,\n  "anomaly_flags":       [],\n  "recent_sessions":     50\n}\n// Gemini responds:\n{\n  "trust_score": 221,\n  "verdict": "Allow",\n  "reasoning": "Established entity, consistent pattern..."\n}`, 
-    note: "Hybrid scoring: S_merged = 0.4 × S_rules + 0.6 × S_AI. Never fails open — rules engine always has a floor." 
+    detailTitle: "Operational Kill Switch", 
+    code: `// Emergency control\naction: "disable_rule" | "halt_enforcement"\neffect: "immediate withdrawal from active policy"\nlogged: true`, 
+    note: "Operators retain a direct kill switch to stop or roll back any rule without tearing down the host." 
   },
   5: { 
-    detailTitle: "eBPF Enforcement — atomic kernel operation", 
-    code: `// Allow: insert into BPF hashmap\nPERMIT_MAP.insert(session_id, permit, 0)?;\n// → next packet: XDP_PASS in <1μs\n\n// Deny: nothing inserted\n// → next packet: XDP_DROP in <1μs (no permit found)\n\n// Revoke: remove from BPF hashmap\nPERMIT_MAP.remove(&session_id)?;\n// → next packet: XDP_DROP in <1μs\n\n// Total revocation latency: sub-microsecond`, 
-    note: "The application layer never received the denied packet. Not blocked. Not filtered. Never arrived." 
+    detailTitle: "Complete Audit Trail", 
+    code: `// Recorded lifecycle events\n- rule_loaded (signature verified)\n- simulation_completed\n- human_approved (actor recorded)\n- kill_switch_triggered (reason recorded)`, 
+    note: "Security and compliance teams can trace exactly which rule changed, when it changed, and who approved it." 
   }
 }
 
@@ -128,17 +129,15 @@ const selectStage = (n: number) => {
   }
 }
 
-// Terminal Ticker
+// Terminal Ticker (sample lifecycle events — no latency metrics)
 const tickerLines = ref<{time: string, content: string}[]>([])
 const tickerRaw = [
-  '<span style="color:var(--green-primary)">ALLOW</span>  entity:a4f3c2b1 → ml-cluster-01  intent:ModelInference  score:218  2.1ms',
-  '<span style="color:var(--green-primary)">ALLOW</span>  entity:b7d2e8f4 → api-gateway-03  intent:DataSync        score:201  1.9ms',
-  '<span style="color:#ff4444">DENY </span>  entity:c9f1a3b2 → finance-db-01   intent:DataSync        score:18   NewPeer anomaly',
-  '<span style="color:var(--green-primary)">ALLOW</span>  entity:d4e5c7a8 → analytics-svc   intent:Telemetry       score:234  1.7ms',
-  '<span style="color:#ff8800">ALERT</span>  entity:c9f1a3b2 quarantined — lateral movement detected — 0 sessions killed',
-  '<span style="color:var(--green-primary)">ALLOW</span>  entity:e2b6d9f1 → ml-cluster-02   intent:ModelInference  score:209  2.3ms',
-  '<span style="color:#ff4444">DENY </span>  entity:f7a3c8d5 → finance-db-01   intent:ControlSignal   score:42   intent:risk -25',
-  '<span style="color:var(--green-primary)">ALLOW</span>  entity:a4f3c2b1 → ml-cluster-01   intent:Heartbeat       score:240  0.8ms',
+  '<span style="color:var(--green-primary)">VERIFY</span>  signed rule signature checked — library intact',
+  '<span style="color:var(--green-primary)">SIM   </span>  software validation run completed — staging only',
+  '<span style="color:#ff8800">GATE  </span>  promotion awaiting human operator approval',
+  '<span style="color:var(--green-primary)">AUDIT </span>  operator decision recorded to audit log',
+  '<span style="color:var(--green-primary)">STATE </span>  kill switch armed — rollback path available',
+  '<span style="color:#ff8800">NOTE  </span>  hardware kernel validation in progress',
 ]
 let tickerIdx = 0
 let tickerInterval: any = null
@@ -153,11 +152,11 @@ const addTickerLine = () => {
   tickerIdx++
 }
 
-// Capability cards
+// Capability cards (no unverified latency claims)
 const capabilities = [
-  { label: 'SENTINEL ENGINE', value: '<5', unit: 'ms', desc: 'Anomaly detection latency. Event-driven. Not a 30-second scanner. Lateral movement detected before the next packet.', footer: '7 anomaly classes · DashMap baseline cache · ReAct threat agent' },
-  { label: 'EBPF ENFORCEMENT', value: '<1', unit: 'μs', desc: 'Session revocation at the kernel driver level via XDP. Not a firewall rule. Not an ACL. A BPF hashmap atomic delete.', footer: 'Linux 5.15+ · CO-RE · Software fallback on macOS' },
-  { label: 'TRUST ENGINE', value: '131', unit: '✓', desc: 'Automated tests passing. Gemini 2.5 Flash. Hybrid scoring: 40% deterministic rules + 60% AI reasoning. Never fails open.', footer: 'P50: 2.1ms · P99: 4.9ms · LRU cache · mimalloc allocator' },
+  { label: 'VALIDATION STATUS', value: 'SW', unit: '', desc: 'Validated in software today. Real kernel-hardware validation is in progress and will not be claimed until verified.', footer: 'Honest maturity · No unverified benchmarks' },
+  { label: 'PROMOTION MODEL', value: 'HUMAN', unit: '', desc: 'Simulation-first workflow. Every rule requires explicit human review and approval before promotion.', footer: 'Signed library · Reviewed eBPF/XDP rules' },
+  { label: 'CONTROL PLANE', value: 'AUDIT', unit: '', desc: 'Built-in kill switch and full audit logging across rule load, simulation, approval, and rollback events.', footer: 'Reversible by design · Built for regulated teams' },
 ]
 
 onMounted(() => {

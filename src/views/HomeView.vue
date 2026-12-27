@@ -1,11 +1,18 @@
 <template>
   <main>
+    <!-- a. The problem -->
     <HeroSection />
-    <StatsSection />
-    <HowItWorks />
-    <FeaturesGrid />
-    <SentinelSection />
+    <!-- b. The realization -->
     <ThreatDemo />
+    <!-- c. What Kelan actually does today -->
+    <FeaturesGrid />
+    <!-- d. The enforcement layer (Kelan Pro) -->
+    <HowItWorks />
+    <!-- e. Who it's for -->
+    <SentinelSection />
+    <!-- f. Proof / credibility close -->
+    <StatsSection />
+    <!-- Supporting B2B sections -->
     <AboutSection />
     <PricingSection />
     <DocsSection />

@@ -2,18 +2,17 @@
   <nav class="navbar">
     <!-- Logo -->
     <div class="logo">
-      <img src="@/assets/logo.png" alt="Kelan Security Logo" class="logo-img" />
+      <img src="@/assets/Oi.gif" alt="Kelan Security Logo" class="logo-img" />
       <span class="logo-text">KELAN SECURITY</span>
     </div>
 
     <!-- Right actions -->
     <div class="nav-actions glass-nav">
-      <a href="#product" class="nav-link mono" @click.prevent="scrollTo('product')">Product</a>
-      <a href="#pricing" class="nav-link mono" @click.prevent="scrollTo('pricing')">Pricing</a>
-      <a href="#docs" class="nav-link mono" @click.prevent="scrollTo('docs')">Docs</a>
-      <a href="https://github.com/Tanush-Jain/kelan"
-         target="_blank" class="nav-link mono">GitHub</a>
-      <GlowButton label="Contact us" variant="pill" @click="scrollTo('contact')" class="nav-contact-btn" />
+      <a href="#product" class="nav-link mono" @click.prevent="scrollTo('product')">Platform</a>
+      <a href="#enforcement" class="nav-link mono" @click.prevent="scrollTo('enforcement')">Kelan Pro</a>
+      <a href="#pricing" class="nav-link mono" @click.prevent="scrollTo('pricing')">Licensing</a>
+      <a href="#docs" class="nav-link mono" @click.prevent="scrollTo('docs')">Deployment</a>
+      <GlowButton label="Request access" variant="pill" @click="scrollTo('contact')" class="nav-contact-btn" />
     </div>
   </nav>
 </template>

@@ -1,7 +1,7 @@
 <template>
-  <section class="features-section section">
+  <section class="features-section section" id="product">
     <div class="container">
-      <SectionBadge text="Security Solutions">
+      <SectionBadge text="What Kelan Does Today">
         <template #icon>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -11,9 +11,9 @@
         </template>
       </SectionBadge>
       <h2 class="display-lg features-title">
-        Automated Threat<br>
-        Detection and Response.<br>
-        <span class="text-green">10x Faster.</span>
+        Verified findings.<br>
+        Real threat intelligence.<br>
+        <span class="text-green">Local on your hardware.</span>
       </h2>
 
       <div class="bento-grid">
@@ -50,8 +50,8 @@
             </svg>
           </div>
 
-          <h3>Real-time Network<br>Intelligence</h3>
-          <p>Every network session is dynamically analyzed by Gemini 2.5 in under 5ms. Fully automated evaluation, zero configuration latency, and persistent transport monitoring.</p>
+          <h3>Reachability-Aware<br>Scanning</h3>
+          <p>Deterministic rules and call-graph verdicts prove whether a candidate vulnerability is actually reachable from an entrypoint — not a guess — before an LLM reasons about it.</p>
         </GlassCard>
 
         <!-- Card 2.0 — eBPF -->
@@ -70,16 +70,16 @@
             </div>
             <div class="kernel-status">
               <span class="status-indicator active"></span>
-              <span class="mono">STATUS: ENFORCING</span>
+              <span class="mono">MODE: ON-PREMISE</span>
             </div>
             <div class="stats-row mono">
-              <div class="stat-col"><span class="label">SPEED:</span> <span class="val">&lt; 1μs</span></div>
-              <div class="stat-col"><span class="label">LAYER:</span> <span class="val">XDP_DRV</span></div>
+              <div class="stat-col"><span class="label">MODEL:</span> <span class="val">AGNOSTIC</span></div>
+              <div class="stat-col"><span class="label">CLOUD:</span> <span class="val">NONE</span></div>
             </div>
           </div>
 
-          <h3>Kernel-level<br>Enforcement</h3>
-          <p>Instantaneous session terminations executed directly within the Linux network driver. Threat packets are discarded at the lowest layer before ever reaching the user-space stack.</p>
+          <h3>Local-Model<br>Triage</h3>
+          <p>Model-agnostic triage runs entirely on your own hardware — not locked to one provider, and never sending source code or traffic metadata off-network.</p>
         </GlassCard>
 
         <!-- Card 3.0 — Sentinel -->
@@ -114,13 +114,13 @@
             </svg>
             <div class="sentinel-alert mono">
               <span class="alert-dot"></span>
-              DEVIATION BLOCKED
+              9 REAL SOURCES
             </div>
           </div>
 
-          <div class="sentinel-badge mono">Adaptive Baseline</div>
-          <h3>Sentinel AI</h3>
-          <p>Continuous behavior profiling. Learns your network's baseline and automatically blocks anomalies.</p>
+          <div class="sentinel-badge mono">Intelligence Store</div>
+          <h3>Synced Threat Intel</h3>
+          <p>Grounded in CVE/NVD, CWE 5.0, OWASP Top 10:2025, CISA KEV, FIRST EPSS, OSV, GHSA, Exploit-DB, and HackerOne disclosed reports.</p>
         </GlassCard>
 
         <!-- Card 4.0 — Trust Engine -->
@@ -152,9 +152,9 @@
               <div class="scanner-laser"></div>
             </div>
             <div class="trust-details">
-              <p class="card-eyebrow mono">SECURE ENCLAVE</p>
-              <h3>Safeguarding Your Infrastructure</h3>
-              <p>Cryptographic identity verification pins session trust at Layer 3, isolating hosts and blocking lateral movement threats at first handshake.</p>
+              <p class="card-eyebrow mono">DASHBOARD PROVENANCE</p>
+              <h3>Explicit Verification Provenance</h3>
+              <p>Every finding in the dashboard explicitly records what produced the verdict — rule engine, LLM, or human reviewer. Sources are never blurred together.</p>
             </div>
           </div>
         </GlassCard>
@@ -178,9 +178,9 @@
             </div>
           </div>
 
-          <p class="card-eyebrow mono">DEPLOYMENT MODES</p>
-          <h3>Modular Options</h3>
-          <p>Four distinct deployment presets, full air-gap compliance, and custom routing configurations tailored for enterprise defense, tech startups, or cloud infrastructures.</p>
+          <p class="card-eyebrow mono">COMMERCIAL LICENSE</p>
+          <h3>On-Premise Self-Hosted</h3>
+          <p>Closed-source, commercially licensed software deployed on your own hardware — including air-gapped networks and regulated enterprise environments.</p>
         </GlassCard>
       </div>
     </div>

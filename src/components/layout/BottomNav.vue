@@ -28,10 +28,10 @@
 import { ref, onMounted, onUnmounted, computed, nextTick, watch } from 'vue'
 
 const navItems = [
-  { label: 'Home',    id: 'hero' },
-  { label: 'Product', id: 'product' },
-  { label: 'About',   id: 'about' },
-  { label: 'Docs',    id: 'docs' },
+  { label: 'Home',     id: 'hero' },
+  { label: 'Platform', id: 'product' },
+  { label: 'Pro',      id: 'enforcement' },
+  { label: 'Access',   id: 'docs' },
 ]
 
 const activeSection = ref('hero')

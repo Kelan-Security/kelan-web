@@ -1,51 +1,51 @@
 <template>
-  <section class="threat-demo section" id="threat-demo">
+  <section class="threat-demo section" id="realization">
     <div class="container container-wide">
       <div class="demo-header reveal">
-        <SectionBadge text="Live Comparison">
+        <SectionBadge text="The Realization">
           <template #icon>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="5 3 19 12 5 21 5 3" />
             </svg>
           </template>
         </SectionBadge>
-        <h2 class="display-md mb-md">Split-second mitigation.</h2>
+        <h2 class="display-md mb-md">What if the AI stayed on your hardware entirely?</h2>
         <p class="section-sub">
-          Watch how Kelan Security intercept attacks at the driver level compared to a standard, unprotected application stack.
+          You don't have to choose between intelligent security analysis and keeping control of your code,
+          traffic metadata, and audit trail. Run it on-premise — under your own governance.
         </p>
         <div class="sim-control-wrapper">
           <button @click="forceReplay" class="sim-replay-btn mono">
-            <span class="replay-icon">⟲</span> REPLAY ATTACK SIMULATION
+            <span class="replay-icon">⟲</span> REPLAY FLOW COMPARISON
           </button>
         </div>
       </div>
 
       <div class="demo-split">
-        <!-- Without Kelan Security -->
+        <!-- Cloud-based tools -->
         <GlassCard class="demo-pane demo-bad reveal" style="transition-delay: 0.2s;">
           <div class="pane-header">
-            <span class="mono title-red">WITHOUT KELAN</span>
-            <div class="status-badge bad-badge mono">UNPROTECTED</div>
+            <span class="mono title-red">CLOUD-BASED TOOLS</span>
+            <div class="status-badge bad-badge mono">DATA LEAVES PREMISES</div>
           </div>
           
           <div class="demo-stage" :class="{ 'stage-breached': simStep === 3 }">
-            <!-- Hacker Node -->
+            <!-- Your Infra Node -->
             <div class="stage-node hacker-node">
               <svg class="node-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="4 17 10 11 4 5" />
                 <line x1="12" y1="19" x2="20" y2="19" />
               </svg>
-              <span>HACKER</span>
+              <span>YOUR CODE</span>
             </div>
             
             <!-- Connection path and flow -->
             <div class="datapath bad-path">
               <div class="path-line"></div>
-              <!-- Packet indicator animating across path -->
               <div class="attack-packet bad-packet" :class="{ 'moving-bad': simStep >= 1 }"></div>
             </div>
             
-            <!-- Server Node -->
+            <!-- Vendor Cloud Node -->
             <div class="stage-node server-node" :class="{ breached: simStep === 3 }">
               <svg class="node-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="2" y="2" width="20" height="6" rx="1" />
@@ -55,53 +55,52 @@
                 <circle cx="6" cy="12" r="1" fill="currentColor" />
                 <circle cx="6" cy="19" r="1" fill="currentColor" />
               </svg>
-              <span>SERVER</span>
-              <div class="node-alert-banner mono" v-if="simStep === 3">BREACHED</div>
+              <span>VENDOR CLOUD</span>
+              <div class="node-alert-banner mono" v-if="simStep === 3">EXTERNAL</div>
             </div>
           </div>
           
-          <!-- Terminal logs fading in sequentially -->
+          <!-- Architectural flow logs -->
           <div class="demo-logs mono">
-            <p v-if="simStep >= 1" class="fade-in">[0.0ms] TCP SYN received</p>
-            <p v-if="simStep >= 1" class="fade-in">[2.0ms] TCP SYN-ACK sent</p>
-            <p v-if="simStep >= 2" class="fade-in">[5.0ms] Handshake complete</p>
-            <p v-if="simStep >= 3" class="fade-in text-red font-bold">[12.0ms] Payload executed. Breach.</p>
+            <p v-if="simStep >= 1" class="fade-in">[1] Repository context packaged for upload</p>
+            <p v-if="simStep >= 1" class="fade-in">[2] Traffic metadata sent off-network</p>
+            <p v-if="simStep >= 2" class="fade-in">[3] External model processes sensitive code</p>
+            <p v-if="simStep >= 3" class="fade-in text-red font-bold">[4] Policy risk: third-party exposure</p>
           </div>
         </GlassCard>
 
-        <!-- With Kelan Security -->
+        <!-- On-premise with Kelan -->
         <GlassCard class="demo-pane demo-good reveal" style="transition-delay: 0.3s;" withGlow>
           <div class="pane-header">
-            <span class="mono text-green">WITH KELAN</span>
-            <div class="status-badge good-badge mono">SHIELD ACTIVE</div>
+            <span class="mono text-green">ON-PREMISE WITH KELAN</span>
+            <div class="status-badge good-badge mono">STAYS LOCAL</div>
           </div>
           
           <div class="demo-stage" :class="{ 'stage-blocked': simStep >= 2 }">
-            <!-- Hacker Node -->
+            <!-- Your Infra Node -->
             <div class="stage-node hacker-node">
               <svg class="node-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="4 17 10 11 4 5" />
                 <line x1="12" y1="19" x2="20" y2="19" />
               </svg>
-              <span>HACKER</span>
+              <span>YOUR CODE</span>
             </div>
             
-            <!-- Connection path and eBPF blocker -->
+            <!-- Connection path and local boundary -->
             <div class="datapath good-path">
               <div class="path-line active-half"></div>
               <div class="path-line inactive-half"></div>
               
-              <!-- Enforcer Blocker Shield -->
+              <!-- Boundary Shield -->
               <div class="enforcer-shield" :class="{ triggered: simStep >= 2 }">
                 <div class="shield-core"></div>
                 <div class="shield-ring"></div>
               </div>
               
-              <!-- Packet indicator animating and terminating at shield -->
               <div class="attack-packet good-packet" :class="{ 'moving-good': simStep >= 1, 'blocked-p': simStep >= 2 }"></div>
             </div>
             
-            <!-- Server Node -->
+            <!-- Boundary Node -->
             <div class="stage-node server-node protected">
               <svg class="node-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="2" y="2" width="20" height="6" rx="1" />
@@ -111,17 +110,17 @@
                 <circle cx="6" cy="12" r="1" fill="currentColor" />
                 <circle cx="6" cy="19" r="1" fill="currentColor" />
               </svg>
-              <span>SERVER</span>
-              <div class="node-alert-banner mono green" v-if="simStep >= 2">SECURE</div>
+              <span>EXT. CLOUD</span>
+              <div class="node-alert-banner mono green" v-if="simStep >= 2">NO EGRESS</div>
             </div>
           </div>
           
-          <!-- Terminal logs fading in sequentially -->
+          <!-- Architectural flow logs -->
           <div class="demo-logs mono">
-            <p v-if="simStep >= 1" class="fade-in">[0.0ms] AITP Hello intercepted</p>
-            <p v-if="simStep >= 2" class="fade-in">[0.8ms] Trust Eval: <span class="score-counter">{{ score }}</span>/255</p>
-            <p v-if="simStep >= 3" class="fade-in text-green">[2.1ms] Intent declared malicious</p>
-            <p v-if="simStep >= 3" class="fade-in text-green font-bold">[2.1ms] XDP KILL SIGNED.</p>
+            <p v-if="simStep >= 1" class="fade-in">[1] Deterministic rules + call graph run locally</p>
+            <p v-if="simStep >= 2" class="fade-in">[2] Local-model triage inside your perimeter</p>
+            <p v-if="simStep >= 3" class="fade-in text-green">[3] Provenance logged: rule / LLM / human</p>
+            <p v-if="simStep >= 3" class="fade-in text-green font-bold">[4] Zero external egress. Your hardware.</p>
           </div>
         </GlassCard>
       </div>

@@ -1,16 +1,21 @@
 <template>
-  <section class="stats-section section" ref="sectionRef">
+  <section class="stats-section section" id="proof" ref="sectionRef">
     <ParticleCanvas />
-    <div class="container stats-grid">
-      <div v-for="stat in stats" :key="stat.label" class="stat-card">
-        <BracketNum :num="stat.bracket" />
-        <div class="stat-value display-md">
-          <span class="count">{{ stat.displayValue }}</span>
-          <span class="text-green">{{ stat.suffix }}</span>
+    <div class="container">
+      <div class="stats-grid">
+        <div v-for="stat in stats" :key="stat.label" class="stat-card">
+          <BracketNum :num="stat.bracket" />
+          <div class="stat-value display-md">
+            <span class="count">{{ stat.displayValue }}</span>
+            <span class="text-green">{{ stat.suffix }}</span>
+          </div>
+          <div class="stat-label mono">{{ stat.label }}</div>
+          <p class="stat-desc">{{ stat.desc }}</p>
         </div>
-        <div class="stat-label mono">{{ stat.label }}</div>
-        <p class="stat-desc">{{ stat.desc }}</p>
       </div>
+      <p class="proof-note mono">
+        No customer logos, testimonials, or kernel-hardware benchmarks are published here yet — only verifiable facts about what Kelan ships today.
+      </p>
     </div>
   </section>
 </template>
@@ -21,10 +26,10 @@ import ParticleCanvas from '@/components/ui/ParticleCanvas.vue'
 import BracketNum from '@/components/ui/BracketNum.vue'
 
 const stats = reactive([
-  { bracket: '01', value: 2.1,  displayValue: '2.1', suffix: 'ms',   label: 'DETECTION TIME',    desc: 'From anomaly detection to session kill' },
-  { bracket: '02', value: 131,  displayValue: '131', suffix: '+',    label: 'AUTOMATED TESTS',   desc: 'All passing. Production ready.' },
-  { bracket: '03', value: 255,  displayValue: '255', suffix: '',     label: 'TRUST SCALE',       desc: 'Gemini 2.5 evaluates every session' },
-  { bracket: '04', value: 98.4, displayValue: '98.4', suffix: '%',   label: 'DDOS MITIGATION',   desc: 'Flood packets dropped at <0.3% CPU' },
+  { bracket: '01', value: 9,    displayValue: '9',    suffix: '',  label: 'INTEL SOURCES',      desc: 'CVE/NVD, CWE 5.0, OWASP Top 10:2025, CISA KEV, FIRST EPSS, OSV, GHSA, Exploit-DB, HackerOne' },
+  { bracket: '02', value: 3,    displayValue: '3',    suffix: '',  label: 'PROVENANCE LABELS',  desc: 'Explicit per-finding source: rule engine, LLM, or human' },
+  { bracket: '03', value: 0,    displayValue: '0',    suffix: '',  label: 'REQUIRED CLOUD',     desc: 'On-premise on your hardware with local, model-agnostic triage' },
+  { bracket: '04', value: 0,    displayValue: 'SW',   suffix: '',  label: 'PRO VALIDATION',     desc: 'Kelan Pro eBPF/XDP validated in software; kernel-hardware validation in progress' },
 ])
 </script>
 
@@ -55,6 +60,15 @@ const stats = reactive([
   color: var(--text-secondary); margin-bottom: 8px;
 }
 .stat-desc { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+.proof-note {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  position: relative;
+  z-index: 2;
+}
 
 @media (max-width: 1024px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }

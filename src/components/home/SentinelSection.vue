@@ -1,8 +1,8 @@
 <template>
-  <section class="sentinel-section section" id="sentinel">
+  <section class="sentinel-section section" id="who-its-for">
     <div class="container container-wide">
       <div class="sentinel-header reveal">
-        <SectionBadge text="Agentic Intelligent Transport Protocol (AITP)">
+        <SectionBadge text="Who It's For">
           <template #icon>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
@@ -10,16 +10,16 @@
           </template>
         </SectionBadge>
         <h2 class="display-lg">
-          The Sentinel<br>
-          <span class="text-green">never sleeps.</span>
+          Built for teams that<br>
+          <span class="text-green">audit before they trust.</span>
         </h2>
         <p class="sentinel-desc">
-          Continuous behavioral profiling of every active device. When traffic patterns or cryptographic handshakes deviate from the established network baseline, AITP terminates and quarantines the entity instantly.
+          Kelan Enterprise is built for regulated industries, fintech, and organizations that require full visibility into what a security tool does before trusting it with their code and network.
         </p>
       </div>
 
       <div class="sentinel-layout">
-        <!-- Left Side — Dynamic Radar Map & Logs -->
+        <!-- Left Side — Governance Visual & Checklist -->
         <div class="graph-side reveal" style="transition-delay: 0.2s;">
           <GlassCard class="graph-card" withGlow>
             <div class="graph-wrapper">
@@ -31,7 +31,6 @@
               <div v-for="(node, n) in nodes" :key="n" class="graph-node"
                    :class="{ anomalous: node.anomalous }"
                    :style="{ left: `${node.x}%`, top: `${node.y}%`, animationDelay: `${n * 0.25}s` }">
-                <!-- Target Reticle for Anomalies -->
                 <div v-if="node.anomalous" class="target-reticle">
                   <div class="reticle-box"></div>
                   <span class="reticle-label mono">{{ node.label }}</span>
@@ -39,28 +38,28 @@
               </div>
             </div>
             
-            <!-- Live Scrolling Log Terminal -->
+            <!-- Governance Log Preview -->
             <div class="terminal-container">
               <div class="terminal-header mono">
                 <span class="term-dot green"></span>
-                <span>AITP_DRIVER_LOGGER // LIVE TELEMETRY</span>
+                <span>ENTERPRISE_GOVERNANCE // ON-PREMISE</span>
               </div>
               <div class="terminal-logs mono">
                 <div v-for="(log, idx) in logs" :key="idx" class="log-line">
-                  <span class="log-time">[{{ log.time }}]</span>
+                  <span class="log-time">[{{ log.stage }}]</span>
                   <span class="log-msg" :class="{ alert: log.isAlert }">{{ log.msg }}</span>
                 </div>
               </div>
             </div>
 
             <div class="graph-footer mono">
-              <span>SCANNING NETWORK BASELINE</span>
-              <span class="text-green">14,203 ACTIVE ENTITIES</span>
+              <span>DEPLOYMENT MODEL</span>
+              <span class="text-green">ON-PREMISE · COMMERCIAL</span>
             </div>
           </GlassCard>
         </div>
 
-        <!-- Right Side — Anomaly Threat Classes -->
+        <!-- Right Side — Target Sectors & Roles -->
         <div class="classes-side">
           <div class="anomalies-grid">
             <GlassCard v-for="(anomaly, i) in anomalyClasses" 
@@ -70,8 +69,8 @@
                        :style="{ transitionDelay: `${0.08 * i}s` }" 
                        withGlow>
               <div class="anomaly-top">
-                <span class="mono class-id">CLASS {{ anomaly.id }}</span>
-                <span class="mono alert-text">SHIELD ENABLED</span>
+                <span class="mono class-id">PROFILE {{ anomaly.id }}</span>
+                <span class="mono alert-text">ENTERPRISE FIT</span>
               </div>
               
               <div class="anomaly-content">
@@ -80,51 +79,44 @@
                   <p class="anomaly-desc">{{ anomaly.desc }}</p>
                 </div>
                 
-                <!-- Custom SVG Micro-Viz for each class -->
+                <!-- Custom SVG Micro-Viz for each profile -->
                 <div class="anomaly-viz">
-                  <!-- Volumetric Flood -->
                   <svg v-if="anomaly.viz === 'flood'" width="48" height="32" viewBox="0 0 48 32">
                     <rect x="4" y="22" width="6" height="10" fill="var(--green-primary)" class="bar-1" />
                     <rect x="14" y="14" width="6" height="18" fill="var(--green-primary)" class="bar-2" />
                     <rect x="24" y="6" width="6" height="26" fill="var(--green-primary)" class="bar-3" />
-                    <rect x="34" y="18" width="6" height="14" fill="#FF3B30" class="bar-4" />
+                    <rect x="34" y="18" width="6" height="14" fill="var(--green-primary)" class="bar-4" />
                   </svg>
                   
-                  <!-- Protocol Fuzzing -->
                   <div v-else-if="anomaly.viz === 'fuzzing'" class="fuzz-display mono">
-                    <span class="fuzz-char">0x3F</span>
-                    <span class="fuzz-char fuzz-glitch">0x??</span>
+                    <span class="fuzz-char">AUDIT</span>
+                    <span class="fuzz-char fuzz-glitch">LOG</span>
                   </div>
                   
-                  <!-- Slowloris -->
                   <svg v-else-if="anomaly.viz === 'slowloris'" width="48" height="32" viewBox="0 0 48 32">
                     <line x1="4" y1="16" x2="44" y2="16" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
                     <circle cx="10" cy="16" r="3" fill="var(--green-primary)" class="dot-slow-1" />
                     <circle cx="24" cy="16" r="3" fill="var(--green-primary)" class="dot-slow-2" />
-                    <circle cx="38" cy="16" r="3" fill="#FF3B30" class="dot-slow-3" />
+                    <circle cx="38" cy="16" r="3" fill="var(--green-primary)" class="dot-slow-3" />
                   </svg>
                   
-                  <!-- C2 Beaconing -->
                   <svg v-else-if="anomaly.viz === 'c2'" width="48" height="32" viewBox="0 0 48 32">
                     <path d="M 0 16 Q 12 4 24 16 T 48 16" fill="none" stroke="rgba(0, 255, 159, 0.15)" stroke-width="1.5" />
                     <path d="M 0 16 Q 12 0 24 16 T 48 16" fill="none" stroke="var(--green-primary)" stroke-width="2" class="c2-wave" />
                   </svg>
                   
-                  <!-- Port Scanning -->
                   <div v-else-if="anomaly.viz === 'ports'" class="ports-grid">
                     <div v-for="p in 4" :key="p" class="port-dot" :class="`port-${p}`"></div>
                   </div>
                   
-                  <!-- Data Exfiltration -->
                   <svg v-else-if="anomaly.viz === 'exfil'" width="48" height="32" viewBox="0 0 48 32">
                     <path d="M 8 8 H 28 V 24 H 8 Z" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
                     <path d="M 24 16 H 42 M 36 10 L 42 16 L 36 22" fill="none" stroke="var(--green-primary)" stroke-width="2" class="exfil-arrow" />
                   </svg>
                   
-                  <!-- Behavioral Drift -->
                   <svg v-else-if="anomaly.viz === 'drift'" width="48" height="32" viewBox="0 0 48 32">
                     <path d="M 4 28 Q 24 28 24 16 T 44 4" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-dasharray="3 3" />
-                    <path d="M 4 28 Q 24 28 32 20 T 44 24" fill="none" stroke="#FF3B30" stroke-width="2" class="drift-line" />
+                    <path d="M 4 28 Q 24 28 32 20 T 44 24" fill="none" stroke="var(--green-primary)" stroke-width="2" class="drift-line" />
                   </svg>
                 </div>
               </div>
@@ -137,7 +129,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref } from 'vue'
 import SectionBadge from '@/components/ui/SectionBadge.vue'
 import GlassCard from '@/components/ui/GlassCard.vue'
 
@@ -145,100 +137,69 @@ import GlassCard from '@/components/ui/GlassCard.vue'
 const nodes = [
   { x: 25, y: 35, anomalous: false },
   { x: 40, y: 20, anomalous: false },
-  { x: 70, y: 30, anomalous: true, label: "EXFIL ATTEMPT" },
+  { x: 70, y: 30, anomalous: true, label: "FINTECH" },
   { x: 50, y: 70, anomalous: false },
   { x: 85, y: 55, anomalous: false },
   { x: 15, y: 65, anomalous: false },
-  { x: 60, y: 80, anomalous: true, label: "FUZZ INTRUSION" },
+  { x: 60, y: 80, anomalous: true, label: "AIR-GAPPED" },
   { x: 80, y: 15, anomalous: false },
   { x: 30, y: 10, anomalous: false },
-  { x: 90, y: 40, anomalous: true, label: "SYN FLOOD" }
+  { x: 90, y: 40, anomalous: true, label: "REGULATED" }
 ]
 
 const anomalyClasses = [
   { 
     id: '01', 
-    name: 'Volumetric Flood', 
-    desc: 'Mitigates massive UDP/SYN flood attempts at L3/L4 via kernel rate-limiting enforcers.',
+    name: 'Regulated Industries', 
+    desc: 'Organizations operating under strict data-residency and governance requirements where external SaaS uploads are prohibited.',
     viz: 'flood' 
   },
   { 
     id: '02', 
-    name: 'Protocol Fuzzing', 
-    desc: 'Blocks malformed packets that violate AITP structures or attempt state corruption.',
+    name: 'Fintech & Banking', 
+    desc: 'Financial engineering teams that require traceable findings with explicit rule, model, and human verification provenance.',
     viz: 'fuzzing' 
   },
   { 
     id: '03', 
-    name: 'Slowloris', 
-    desc: 'Closes lingering, incomplete socket holds directly inside the network driver.',
+    name: 'Air-Gapped Environments', 
+    desc: 'Isolated networks that cannot rely on cloud-hosted scanners or single-vendor LLM APIs to analyze internal code.',
     viz: 'slowloris' 
   },
   { 
     id: '04', 
-    name: 'C2 Beaconing', 
-    desc: 'Flags rhythmic out-of-band communication signals and baseline traffic synchronization.',
+    name: 'Security Engineering', 
+    desc: 'AppSec teams tired of noisy CVE string-matching that need deterministic reachability verdicts before triage.',
     viz: 'c2' 
   },
   { 
     id: '05', 
-    name: 'Port Scanning', 
-    desc: 'Quarantines entities that query multiple destination port addresses in sequence.',
+    name: 'Audit & Compliance', 
+    desc: 'Reviewers who need to inspect exactly what a tool checks, which intel source flagged it, and who approved any rule change.',
     viz: 'ports' 
   },
   { 
     id: '06', 
-    name: 'Data Exfiltration', 
-    desc: 'Stops anomalous, oversized outbound payloads that diverge from the intent declaration.',
+    name: 'Sovereign Infrastructure', 
+    desc: 'Enterprises requiring full hardware ownership over both the scanning pipeline and local-model inference.',
     viz: 'exfil' 
   },
   { 
     id: '07', 
-    name: 'Behavioral Drift', 
-    desc: 'Monitors long-term patterns, alerting on deviations in cryptographic signature frequency.',
+    name: 'Defense & Critical Systems', 
+    desc: 'Operators who require reviewed, signed enforcement rules, simulation-first validation, human approval, a kill switch, and an audit log.',
     viz: 'drift' 
   },
 ]
 
-// Scrolling logs
+// Static governance summary lines (no invented telemetry)
 const logs = ref([
-  { time: '09:41:02', msg: 'AITP core initialized.', isAlert: false },
-  { time: '09:41:08', msg: 'Scanning baseline (14,203 active entities)...', isAlert: false },
-  { time: '09:41:15', msg: 'Core healthy. Zero active deviations.', isAlert: false }
+  { stage: 'DEPLOY', msg: 'On-premise, customer-owned hardware', isAlert: false },
+  { stage: 'MODELS', msg: 'Local-model triage — model-agnostic', isAlert: false },
+  { stage: 'VERDICT', msg: 'Deterministic rules + call-graph reachability', isAlert: false },
+  { stage: 'SOURCE', msg: 'Provenance labeled: rule engine / LLM / human', isAlert: false },
+  { stage: 'LICENSE', msg: 'Closed-source commercial software', isAlert: false },
 ])
-
-const logsPool = [
-  "Auditing inbound handshakes...",
-  "Dilithium3 signatures verified on 48 sessions.",
-  "Warning: High frequency connection attempts from entity_f88",
-  "Volumetric threshold exceeded on entity_f88 - SHIELD ACTIVE",
-  "eBPF Driver: Dropped 14,820 packets from 192.168.12.99",
-  "Scanning port baseline...",
-  "Monitoring C2 heartbeat telemetry...",
-  "Alert: Slowloris attempt blocked at kernel space",
-  "Baseline drift detected on node_2a9 - Evaluating...",
-  "Intent mismatch on node_2a9: Expected inference, received command - KILLED",
-  "All enclaves report normal latency (0.24ms P50)"
-]
-
-let logInterval: any = null
-onMounted(() => {
-  logInterval = setInterval(() => {
-    const now = new Date()
-    const time = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`
-    const msg = logsPool[Math.floor(Math.random() * logsPool.length)]
-    const isAlert = msg.includes('Warning') || msg.includes('Alert') || msg.includes('SHIELD') || msg.includes('KILLED')
-    
-    logs.value.push({ time, msg, isAlert })
-    if (logs.value.length > 5) {
-      logs.value.shift()
-    }
-  }, 2500)
-})
-
-onUnmounted(() => {
-  if (logInterval) clearInterval(logInterval)
-})
 </script>
 
 <style scoped>
