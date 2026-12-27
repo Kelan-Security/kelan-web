@@ -18,7 +18,7 @@ defineProps<{ withGlow?: boolean }>()
   position: absolute; 
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, var(--card-top-sheen), transparent);
   opacity: 0.2;
   transition: opacity 0.4s;
   pointer-events: none;
@@ -30,6 +30,6 @@ defineProps<{ withGlow?: boolean }>()
 
 .glass-card.card-elevate:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  box-shadow: var(--shadow-hover), var(--glass-highlight);
 }
 </style>

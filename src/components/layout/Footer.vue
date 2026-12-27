@@ -17,7 +17,7 @@ const scrollTo = (id: string) => {
         <!-- Brand & Status -->
         <div class="footer-brand">
           <div class="logo">
-            <img src="@/assets/Oi.gif" alt="Kelan Security Logo" class="logo-img" />
+            <img src="@/assets/logo.png" alt="Kelan Security Logo" class="logo-img" />
             <span class="logo-text">KELAN SECURITY</span>
           </div>
           <p class="tagline">On-premise security intelligence. Built for control and auditability.</p>
@@ -83,7 +83,7 @@ const scrollTo = (id: string) => {
   position: relative;
   padding: 100px 6vw 120px;
   background: var(--bg-void);
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-top: 1px solid var(--border-subtle);
   overflow: hidden;
 }
 
@@ -94,7 +94,7 @@ const scrollTo = (id: string) => {
   transform: translateX(-50%) translateY(35%);
   width: 90%; 
   height: 90%;
-  background: radial-gradient(ellipse at bottom, rgba(20, 184, 166, 0.05) 0%, transparent 70%);
+  background: radial-gradient(ellipse at bottom, var(--footer-glow) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -128,7 +128,7 @@ const scrollTo = (id: string) => {
   width: 44px;
   height: 44px;
   object-fit: contain;
-  filter: drop-shadow(0 0 8px rgba(20, 184, 166, 0.2));
+  filter: drop-shadow(0 0 8px rgba(var(--green-rgb), 0.2));
 }
 
 .logo-text {
@@ -152,8 +152,8 @@ const scrollTo = (id: string) => {
   gap: 8px;
   margin-top: 28px;
   padding: 6px 14px;
-  background: rgba(20, 184, 166, 0.03);
-  border: 1px solid rgba(20, 184, 166, 0.12);
+  background: var(--green-ghost);
+  border: 1px solid var(--border-accent);
   border-radius: 100px;
 }
 
@@ -212,7 +212,7 @@ const scrollTo = (id: string) => {
   justify-content: space-between; 
   align-items: center;
   padding-top: 36px; 
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--border-subtle);
   font-size: 11px; 
   color: var(--text-dim); 
   letter-spacing: 0.08em;
@@ -232,8 +232,8 @@ const scrollTo = (id: string) => {
   gap: 6px;
   padding: 4px 10px;
   border-radius: 6px;
-  background: rgba(255,255,255,0.01);
-  border: 1px solid rgba(255,255,255,0.03);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
 }
 
 @keyframes pulse-status {

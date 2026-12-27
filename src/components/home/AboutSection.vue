@@ -84,7 +84,7 @@ const stats = [
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.01) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--bg-card) 0%, transparent 70%);
   z-index: 1;
   pointer-events: none;
 }
@@ -108,15 +108,15 @@ const stats = [
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: rgba(15, 23, 42, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--bg-overlay);
+  border: 1px solid var(--bg-card-hover);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .about-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--border-active);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
@@ -132,10 +132,10 @@ const stats = [
   align-self: flex-start;
   
   /* Glassmorphism Pill */
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-card);
   padding: 6px 16px;
   border-radius: 100px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
@@ -149,7 +149,7 @@ const stats = [
   margin-bottom: 20px; 
   line-height: 1.3; 
   font-weight: 600; 
-  color: #FFF; 
+  color: var(--text-heading); 
   letter-spacing: -0.01em;
 }
 
@@ -199,8 +199,8 @@ const stats = [
 .spec-badge {
   font-size: 10px;
   padding: 6px 14px;
-  background: rgba(20, 184, 166, 0.04);
-  border: 1px solid rgba(20, 184, 166, 0.2);
+  background: rgba(var(--green-rgb), 0.04);
+  border: 1px solid rgba(var(--green-rgb), 0.2);
   color: var(--green-bright);
   border-radius: 100px;
   font-weight: 500;
@@ -209,8 +209,8 @@ const stats = [
 }
 
 .about-card:hover .spec-badge {
-  border-color: rgba(20, 184, 166, 0.35);
-  background: rgba(20, 184, 166, 0.08);
+  border-color: rgba(var(--green-rgb), 0.35);
+  background: rgba(var(--green-rgb), 0.08);
 }
 
 .about-stats-row {
@@ -224,14 +224,14 @@ const stats = [
   padding: 32px 20px;
   text-align: center;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.03);
+  background: var(--bg-overlay-soft);
+  border: 1px solid var(--bg-card);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .stat-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--border-active);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
 

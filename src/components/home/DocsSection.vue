@@ -217,10 +217,10 @@
         <div class="docs-back" @click="showDocsPaths">← Back to overview</div>
         <div class="enterprise-promo">
           <div class="docs-path-icon" style="font-size:48px;margin-bottom:24px;justify-content:center;">◆</div>
-          <h2 style="font-size:32px;font-weight:900;color:#FFF;margin-bottom:16px;">
+          <h2 style="font-size:32px;font-weight:900;color:var(--text-heading);margin-bottom:16px;">
             Request Commercial Access
           </h2>
-          <p style="color:#6B7A6B;font-size:16px;line-height:1.7;margin-bottom:40px;">
+          <p style="color:var(--text-muted);font-size:16px;line-height:1.7;margin-bottom:40px;">
             Kelan Enterprise is closed-source, commercially licensed software deployed on-premise on your own hardware. Reach out to discuss your environment, governance requirements, and a scoped evaluation.
           </p>
           <a href="mailto:kelansecurity@gmail.com?subject=Kelan Enterprise access inquiry"
@@ -228,7 +228,7 @@
              style="display:inline-block;max-width:300px;padding:14px 32px;font-size:14px;">
             Email kelansecurity@gmail.com →
           </a>
-          <p style="color:#6B7A6B;font-size:13px;margin-top:20px;">
+          <p style="color:var(--text-muted);font-size:13px;margin-top:20px;">
             Or <a @click="viewPricing" style="color:var(--green-primary);cursor:pointer;">review licensing tiers</a>
           </p>
         </div>
@@ -295,14 +295,14 @@ onMounted(() => {
   height: 100%;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
 }
 
 .docs-path-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(0, 255, 159, 0.25);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 159, 0.05);
+  border-color: rgba(var(--accent-rgb), 0.25);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(var(--accent-rgb), 0.05);
 }
 
 .docs-path-icon {
@@ -314,7 +314,7 @@ onMounted(() => {
 }
 
 .docs-path-svg {
-  filter: drop-shadow(0 0 8px rgba(0, 255, 159, 0.25));
+  filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.25));
 }
 
 .docs-path-tier {
@@ -327,13 +327,13 @@ onMounted(() => {
 .docs-path-title {
   font-size: 18px;
   font-weight: 700;
-  color: #FFF;
+  color: var(--text-heading);
   margin-bottom: 12px;
   line-height: 1.3;
 }
 .docs-path-desc {
   font-size: 13px;
-  color: #6B7A6B;
+  color: var(--text-muted);
   line-height: 1.6;
   margin-bottom: 24px;
 }
@@ -343,12 +343,12 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-card);
   padding-top: 20px;
 }
 .docs-path-feat {
   font-size: 11.5px;
-  color: #6B7A6B;
+  color: var(--text-muted);
   font-family: var(--font-mono);
   display: flex;
   align-items: center;
@@ -370,8 +370,8 @@ onMounted(() => {
   font-family: var(--font-mono);
   font-size: 10px;
   padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-card);
   border-radius: 4px;
   color: var(--text-secondary);
 }
@@ -388,7 +388,7 @@ onMounted(() => {
   color: var(--green-primary);
   cursor: pointer;
   padding: 16px 0;
-  border-bottom: 1px solid rgba(0, 255, 159,0.1);
+  border-bottom: 1px solid rgba(var(--accent-rgb),0.1);
   margin-bottom: 32px;
 }
 
@@ -401,7 +401,7 @@ onMounted(() => {
 .docs-nav-group {
   font-family: monospace;
   font-size: 10px;
-  color: rgba(0, 255, 159,0.4);
+  color: rgba(var(--accent-rgb),0.4);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin: 24px 0 12px;
@@ -409,61 +409,61 @@ onMounted(() => {
 .docs-nav-item {
   display: block;
   font-size: 13px;
-  color: #6B7A6B;
+  color: var(--text-muted);
   cursor: pointer;
   padding: 6px 0 6px 12px;
   border-left: 2px solid transparent;
   transition: all 0.15s;
 }
-.docs-nav-item:hover { color: #FFF; }
+.docs-nav-item:hover { color: var(--text-heading); }
 .docs-nav-item.active { color: var(--green-primary); border-left-color: var(--green-primary); padding-left: 16px; }
 
 .docs-body { min-width: 0; padding-bottom: 100px; }
 .docs-breadcrumb {
   font-family: monospace;
   font-size: 11px;
-  color: #6B7A6B;
+  color: var(--text-muted);
   margin-bottom: 16px;
 }
 .docs-h1 {
   font-size: 40px;
   font-weight: 900;
-  color: #FFF;
+  color: var(--text-heading);
   margin-bottom: 20px;
   line-height: 1.1;
 }
 .docs-h3 {
   font-size: 16px;
   font-weight: 700;
-  color: #FFF;
+  color: var(--text-heading);
   margin: 32px 0 12px;
   padding-left: 12px;
   border-left: 2px solid var(--green-primary);
 }
 .docs-p {
-  color: #6B7A6B;
+  color: var(--text-muted);
   font-size: 15px;
   line-height: 1.7;
   margin-bottom: 24px;
 }
 .docs-code {
-  background: #050A05;
-  border: 1px solid rgba(0, 255, 159,0.12);
+  background: var(--bg-code);
+  border: 1px solid rgba(var(--accent-rgb),0.12);
   padding: 20px 24px;
   font-family: monospace;
   font-size: 12px;
-  color: #A8C8A8;
+  color: var(--text-code);
   overflow-x: auto;
   line-height: 1.8;
   margin-bottom: 24px;
   white-space: pre;
 }
 .docs-callout {
-  background: rgba(0, 255, 159,0.03);
-  border-left: 2px solid rgba(0, 255, 159,0.3);
+  background: rgba(var(--accent-rgb),0.03);
+  border-left: 2px solid rgba(var(--accent-rgb),0.3);
   padding: 16px 20px;
   font-size: 14px;
-  color: #6B7A6B;
+  color: var(--text-muted);
   line-height: 1.6;
   margin: 24px 0;
 }
@@ -477,7 +477,7 @@ onMounted(() => {
 
 .price-btn-primary {
   background: var(--green-primary);
-  color: #000;
+  color: var(--text-on-accent);
   font-family: monospace;
   font-size: 13px;
   font-weight: 700;
@@ -485,13 +485,13 @@ onMounted(() => {
   padding: 14px 32px;
   transition: all 0.2s;
 }
-.price-btn-primary:hover { background: #2ee010; transform: translateY(-1px); }
+.price-btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
 @media (max-width: 1024px) {
   .docs-paths { grid-template-columns: 1fr; }
   .docs-layout { grid-template-columns: 1fr; }
-  .docs-nav { position: static; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; border-bottom: 1px solid rgba(0, 255, 159,0.1); padding-bottom: 20px; }
+  .docs-nav { position: static; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; border-bottom: 1px solid rgba(var(--accent-rgb),0.1); padding-bottom: 20px; }
   .docs-nav-group { display: none; }
-  .docs-nav-item { border: 1px solid rgba(0, 255, 159,0.2); padding: 6px 12px; border-left: 1px solid rgba(0, 255, 159,0.2); }
+  .docs-nav-item { border: 1px solid rgba(var(--accent-rgb),0.2); padding: 6px 12px; border-left: 1px solid rgba(var(--accent-rgb),0.2); }
 }
 </style>

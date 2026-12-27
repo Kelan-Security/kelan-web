@@ -86,7 +86,7 @@ const scrollToRealization = () => {
   position: absolute;
   top: -20%; left: -10%;
   width: 60%; height: 80%;
-  background: radial-gradient(ellipse, rgba(20, 184, 166, 0.05) 0%, transparent 60%);
+  background: radial-gradient(ellipse, var(--hero-glow-1) 0%, transparent 60%);
   pointer-events: none;
   filter: blur(80px);
 }
@@ -94,7 +94,7 @@ const scrollToRealization = () => {
   position: absolute;
   bottom: -10%; right: 5%;
   width: 50%; height: 60%;
-  background: radial-gradient(ellipse, rgba(20, 184, 166, 0.03) 0%, transparent 60%);
+  background: radial-gradient(ellipse, var(--hero-glow-2) 0%, transparent 60%);
   pointer-events: none;
   filter: blur(80px);
 }

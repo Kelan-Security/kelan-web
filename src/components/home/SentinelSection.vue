@@ -94,14 +94,14 @@
                   </div>
                   
                   <svg v-else-if="anomaly.viz === 'slowloris'" width="48" height="32" viewBox="0 0 48 32">
-                    <line x1="4" y1="16" x2="44" y2="16" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+                    <line x1="4" y1="16" x2="44" y2="16" stroke="var(--border-active)" stroke-width="1.5" />
                     <circle cx="10" cy="16" r="3" fill="var(--green-primary)" class="dot-slow-1" />
                     <circle cx="24" cy="16" r="3" fill="var(--green-primary)" class="dot-slow-2" />
                     <circle cx="38" cy="16" r="3" fill="var(--green-primary)" class="dot-slow-3" />
                   </svg>
                   
                   <svg v-else-if="anomaly.viz === 'c2'" width="48" height="32" viewBox="0 0 48 32">
-                    <path d="M 0 16 Q 12 4 24 16 T 48 16" fill="none" stroke="rgba(0, 255, 159, 0.15)" stroke-width="1.5" />
+                    <path d="M 0 16 Q 12 4 24 16 T 48 16" fill="none" stroke="rgba(var(--accent-rgb), 0.15)" stroke-width="1.5" />
                     <path d="M 0 16 Q 12 0 24 16 T 48 16" fill="none" stroke="var(--green-primary)" stroke-width="2" class="c2-wave" />
                   </svg>
                   
@@ -110,12 +110,12 @@
                   </div>
                   
                   <svg v-else-if="anomaly.viz === 'exfil'" width="48" height="32" viewBox="0 0 48 32">
-                    <path d="M 8 8 H 28 V 24 H 8 Z" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+                    <path d="M 8 8 H 28 V 24 H 8 Z" fill="none" stroke="var(--border-active)" stroke-width="1.5" />
                     <path d="M 24 16 H 42 M 36 10 L 42 16 L 36 22" fill="none" stroke="var(--green-primary)" stroke-width="2" class="exfil-arrow" />
                   </svg>
                   
                   <svg v-else-if="anomaly.viz === 'drift'" width="48" height="32" viewBox="0 0 48 32">
-                    <path d="M 4 28 Q 24 28 24 16 T 44 4" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <path d="M 4 28 Q 24 28 24 16 T 44 4" fill="none" stroke="var(--border-card)" stroke-width="1.5" stroke-dasharray="3 3" />
                     <path d="M 4 28 Q 24 28 32 20 T 44 24" fill="none" stroke="var(--green-primary)" stroke-width="2" class="drift-line" />
                   </svg>
                 </div>
@@ -216,14 +216,14 @@ const logs = ref([
 .graph-wrapper {
   flex: 1; min-height: 340px; position: relative;
   border-radius: 8px; overflow: hidden;
-  background: radial-gradient(circle at center, rgba(3, 10, 6, 0.95), rgba(1, 2, 2, 1));
+  background: var(--radar-bg);
   border: 1px solid var(--border-subtle);
   margin-bottom: 20px;
 }
 
 .radar-scan {
   position: absolute; top: 50%; left: 50%; width: 200%; height: 200%;
-  background: conic-gradient(from 0deg, transparent 75%, rgba(0, 255, 159, 0.15) 100%);
+  background: conic-gradient(from 0deg, transparent 75%, rgba(var(--accent-rgb), 0.15) 100%);
   transform-origin: center;
   animation: spin-slow 8s linear infinite;
   transform: translate(-50%, -50%);
@@ -234,9 +234,9 @@ const logs = ref([
 .radar-lines {
   position: absolute; top: 0; left: 0; right: 0; bottom: 0;
   background: 
-    radial-gradient(circle, transparent 20%, rgba(0, 255, 159, 0.02) 20%, rgba(0, 255, 159, 0.02) 21%, transparent 21%, transparent 50%, rgba(0, 255, 159, 0.02) 50%, rgba(0, 255, 159, 0.02) 51%, transparent 51%, transparent 80%, rgba(0, 255, 159, 0.01) 80%, rgba(0, 255, 159, 0.01) 81%, transparent 81%),
-    linear-gradient(to right, transparent 49.8%, rgba(0, 255, 159, 0.04) 49.8%, rgba(0, 255, 159, 0.04) 50.2%, transparent 50.2%),
-    linear-gradient(to bottom, transparent 49.8%, rgba(0, 255, 159, 0.04) 49.8%, rgba(0, 255, 159, 0.04) 50.2%, transparent 50.2%);
+    radial-gradient(circle, transparent 20%, rgba(var(--accent-rgb), 0.02) 20%, rgba(var(--accent-rgb), 0.02) 21%, transparent 21%, transparent 50%, rgba(var(--accent-rgb), 0.02) 50%, rgba(var(--accent-rgb), 0.02) 51%, transparent 51%, transparent 80%, rgba(var(--accent-rgb), 0.01) 80%, rgba(var(--accent-rgb), 0.01) 81%, transparent 81%),
+    linear-gradient(to right, transparent 49.8%, rgba(var(--accent-rgb), 0.04) 49.8%, rgba(var(--accent-rgb), 0.04) 50.2%, transparent 50.2%),
+    linear-gradient(to bottom, transparent 49.8%, rgba(var(--accent-rgb), 0.04) 49.8%, rgba(var(--accent-rgb), 0.04) 50.2%, transparent 50.2%);
 }
 
 .graph-node {
@@ -246,8 +246,8 @@ const logs = ref([
 }
 
 .graph-node.anomalous {
-  background: #ff3333; 
-  box-shadow: 0 0 12px rgba(255,51,51,0.8);
+  background: var(--status-alert); 
+  box-shadow: 0 0 12px rgba(var(--status-alert-rgb),0.8);
   animation: pulse-anomalous 1.5s infinite alternate;
 }
 
@@ -260,7 +260,7 @@ const logs = ref([
 
 .reticle-box {
   width: 100%; height: 100%;
-  border: 1px solid rgba(255, 51, 51, 0.5);
+  border: 1px solid rgba(var(--status-alert-rgb), 0.5);
   animation: reticle-rotate 4s linear infinite;
 }
 
@@ -270,18 +270,18 @@ const logs = ref([
   transform: translateX(-50%);
   font-size: 7px;
   font-weight: 700;
-  color: #ff3333;
+  color: var(--status-alert);
   white-space: nowrap;
-  background: rgba(0,0,0,0.85);
+  background: var(--bg-glass);
   padding: 1px 4px;
-  border: 1px solid rgba(255, 51, 51, 0.3);
+  border: 1px solid rgba(var(--status-alert-rgb), 0.3);
   border-radius: 2px;
 }
 
 /* Logging Terminal */
 .terminal-container {
   border: 1px solid var(--border-card);
-  background: rgba(0,0,0,0.4);
+  background: var(--bg-surface-alt);
   border-radius: 6px;
   padding: 12px;
   margin-bottom: 20px;
@@ -292,7 +292,7 @@ const logs = ref([
   color: var(--text-dim);
   margin-bottom: 8px;
   display: flex; align-items: center; gap: 6px;
-  border-bottom: 1px solid rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 6px;
 }
 
@@ -317,8 +317,8 @@ const logs = ref([
 }
 
 .log-time { color: var(--green-primary); opacity: 0.6; }
-.log-msg { color: #A8C8A8; }
-.log-msg.alert { color: #FF453A; font-weight: 600; }
+.log-msg { color: var(--text-code); }
+.log-msg.alert { color: var(--status-alert); font-weight: 600; }
 
 .graph-footer {
   display: flex; justify-content: space-between; font-size: 10px;
@@ -334,7 +334,7 @@ const logs = ref([
 .anomaly-card { 
   padding: 16px 20px; 
   cursor: crosshair;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-surface);
   border-radius: 8px;
   /* base identity transformations for individual properties to prevent stacking shifts */
   translate: 0px 0px;
@@ -349,8 +349,8 @@ const logs = ref([
 .anomaly-card:hover { 
   translate: 0px -4px;
   scale: 1.02;
-  border-color: rgba(0, 255, 159, 0.25);
-  background-color: rgba(0, 255, 159, 0.04); 
+  border-color: rgba(var(--accent-rgb), 0.25);
+  background-color: rgba(var(--accent-rgb), 0.04); 
 }
 
 .anomaly-top {
@@ -358,7 +358,7 @@ const logs = ref([
   font-size: 9px;
 }
 .class-id { color: var(--green-primary); opacity: 0.8; font-weight: 700; }
-.alert-text { color: rgba(255,255,255,0.2); font-weight: 600; }
+.alert-text { color: var(--border-active); font-weight: 600; }
 .anomaly-card:hover .alert-text { color: var(--green-primary); }
 
 .anomaly-content {
@@ -383,9 +383,9 @@ const logs = ref([
   width: 48px; height: 32px;
   flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,0.3);
+  background: var(--bg-surface);
   border-radius: 4px;
-  border: 1px solid rgba(255,255,255,0.03);
+  border: 1px solid var(--border-subtle);
   overflow: hidden;
 }
 
@@ -396,7 +396,7 @@ const logs = ref([
 .bar-4 { animation: flood-bar 0.6s ease-in-out infinite alternate 0.1s; }
 
 /* Fuzzing text glitch */
-.fuzz-display { font-size: 8px; color: #FFF; display: flex; flex-direction: column; align-items: center; }
+.fuzz-display { font-size: 8px; color: var(--text-heading); display: flex; flex-direction: column; align-items: center; }
 .fuzz-char.fuzz-glitch { color: var(--green-primary); animation: glitch-text 0.5s steps(2) infinite; }
 
 /* Slowloris pulse */
@@ -413,7 +413,7 @@ const logs = ref([
 
 /* Port scanner dots */
 .ports-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.port-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.1); }
+.port-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border-card); }
 .port-1 { animation: port-light 1.2s infinite; }
 .port-2 { animation: port-light 1.2s infinite 0.3s; }
 .port-3 { animation: port-light 1.2s infinite 0.6s; }
@@ -439,7 +439,7 @@ const logs = ref([
 }
 @keyframes glitch-text {
   0%, 100% { opacity: 1; color: var(--green-primary); }
-  50% { opacity: 0.1; color: #ff3333; }
+  50% { opacity: 0.1; color: var(--status-alert); }
 }
 @keyframes pulse-slowloris {
   0% { transform: scale(1); opacity: 0.3; }
@@ -450,7 +450,7 @@ const logs = ref([
   to { stroke-dashoffset: 0; }
 }
 @keyframes port-light {
-  0%, 100% { background: rgba(255,255,255,0.1); box-shadow: none; }
+  0%, 100% { background: var(--border-card); box-shadow: none; }
   50% { background: var(--green-primary); box-shadow: var(--glow-sm); }
 }
 @keyframes arrow-bounce {
@@ -463,7 +463,7 @@ const logs = ref([
 }
 
 @keyframes pulse-anomalous {
-  to { transform: scale(1.3); box-shadow: 0 0 18px rgba(255,51,51,1); }
+  to { transform: scale(1.3); box-shadow: 0 0 18px rgba(var(--status-alert-rgb),1); }
 }
 
 @keyframes reticle-rotate {
@@ -477,8 +477,8 @@ const logs = ref([
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 4px rgba(0, 255, 159, 0.2); }
-  50% { box-shadow: 0 0 10px rgba(0, 255, 159, 0.6); }
+  0%, 100% { box-shadow: 0 0 4px rgba(var(--accent-rgb), 0.2); }
+  50% { box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.6); }
 }
 
 @media (max-width: 1024px) {

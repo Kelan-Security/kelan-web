@@ -134,10 +134,10 @@ const tickerLines = ref<{time: string, content: string}[]>([])
 const tickerRaw = [
   '<span style="color:var(--green-primary)">VERIFY</span>  signed rule signature checked — library intact',
   '<span style="color:var(--green-primary)">SIM   </span>  software validation run completed — staging only',
-  '<span style="color:#ff8800">GATE  </span>  promotion awaiting human operator approval',
+  '<span style="color:var(--status-warn)">GATE  </span>  promotion awaiting human operator approval',
   '<span style="color:var(--green-primary)">AUDIT </span>  operator decision recorded to audit log',
   '<span style="color:var(--green-primary)">STATE </span>  kill switch armed — rollback path available',
-  '<span style="color:#ff8800">NOTE  </span>  hardware kernel validation in progress',
+  '<span style="color:var(--status-warn)">NOTE  </span>  hardware kernel validation in progress',
 ]
 let tickerIdx = 0
 let tickerInterval: any = null
@@ -172,9 +172,9 @@ onUnmounted(() => {
 <style scoped>
 .pricing-section {
   padding: 80px 0;
-  background: #050A05; /* Slightly darker to differentiate from product */
+  background: var(--bg-code); /* Slightly darker to differentiate from product */
   position: relative;
-  border-top: 1px solid rgba(0, 255, 159, 0.1);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.1);
   overflow: hidden;
 }
 .product-section {
@@ -324,7 +324,7 @@ onUnmounted(() => {
 }
 
 .ticker-time {
-  color: rgba(0, 255, 159, 0.3);
+  color: rgba(var(--accent-rgb), 0.3);
   margin-right: 12px;
 }
 

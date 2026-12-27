@@ -2,7 +2,7 @@
   <section class="contact-section section" id="contact">
     <div class="container contact-content">
       <!-- Fingerprint blobs -->
-      <div class="blob-group reveal" ref="blobGroup">
+      <div class="blob-group" ref="blobGroup">
         <canvas ref="blobCanvas" class="blob-canvas" width="600" height="300"></canvas>
       </div>
 
@@ -226,10 +226,17 @@ onMounted(() => {
     if (!canvas) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
+
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light'
+    const style = getComputedStyle(document.documentElement)
+    const ringRgb = style.getPropertyValue('--canvas-ring-rgb').trim() || (isLight ? '92, 138, 99' : '0, 255, 159')
+    const primaryRgb = style.getPropertyValue('--green-rgb').trim() || (isLight ? '73, 104, 79' : greenRGB)
     
     const w = canvas.width
     const h = canvas.height
     ctx.clearRect(0, 0, w, h)
+    ctx.setLineDash([])
+    ctx.globalAlpha = 1
     
     // Smoothly interpolate tilt values
     currentTiltX += (targetTiltX - currentTiltX) * 0.08
@@ -277,7 +284,7 @@ onMounted(() => {
       
       ctx.beginPath()
       ctx.arc(px, py, star.size * scale, 0, Math.PI * 2)
-      ctx.fillStyle = `rgba(0, 255, 159, ${star.opacity * scale})`
+      ctx.fillStyle = `rgba(${ringRgb}, ${star.opacity * scale})`
       ctx.fill()
     })
     
@@ -287,7 +294,7 @@ onMounted(() => {
       const y1 = ry * Math.cos(currentTiltX) - z1 * Math.sin(currentTiltX)
       const z2 = ry * Math.sin(currentTiltX) + z1 * Math.cos(currentTiltX)
       
-      const scale = perspective / (perspective + z2)
+      const scale = Math.max(0.2, perspective / Math.max(40, perspective + z2))
       const px = ringCx + x1 * scale
       const py = ringCy + y1 * scale
       return { px, py, scale, z: z2 }
@@ -298,7 +305,7 @@ onMounted(() => {
       ctx.lineCap = 'round'
       
       for (let i = 1; i <= lines; i++) {
-        const r = (i / lines) * (80) * scaleFactor
+        const r = (i / lines) * 80 * scaleFactor
         ctx.beginPath()
         
         if (i % 3 === 0) ctx.setLineDash([4, 8])
@@ -318,7 +325,7 @@ onMounted(() => {
           
           const pt = project3D(rx, ry, rz, ringCx, ringCy)
           
-          ctx.lineWidth = 1.5 * pt.scale
+          ctx.lineWidth = Math.max(0.6, 1.5 * pt.scale)
           
           if (first) {
             ctx.moveTo(pt.px, pt.py)
@@ -329,13 +336,14 @@ onMounted(() => {
         }
         ctx.stroke()
       }
+      ctx.setLineDash([])
     }
     
     // ── DRAW RING 2 (Right Ring - faint) ──
-    drawRing3D(cx2, cy, 12, 'rgba(0, 255, 159, 0.28)', angle2, pulse2)
+    drawRing3D(cx2, cy, 12, `rgba(${ringRgb}, 0.28)`, angle2, pulse2)
     
     // ── DRAW RING 1 (Left Ring - solid) ──
-    drawRing3D(cx1, cy, 15, `rgba(${greenRGB}, 0.85)`, angle1, pulse1)
+    drawRing3D(cx1, cy, 15, `rgba(${primaryRgb}, 0.85)`, angle1, pulse1)
     
     // ── DRAW ORBITING PARTICLES ──
     orbitParticles.forEach(p => {
@@ -351,7 +359,7 @@ onMounted(() => {
       
       ctx.beginPath()
       ctx.arc(pt.px, pt.py, p.size * pt.scale, 0, Math.PI * 2)
-      ctx.fillStyle = `rgba(0, 255, 159, ${p.opacity * pt.scale})`
+      ctx.fillStyle = `rgba(${ringRgb}, ${p.opacity * pt.scale})`
       ctx.fill()
     })
     
@@ -376,7 +384,7 @@ onUnmounted(() => {
 <style scoped>
 .contact-section {
   text-align: center;
-  background: radial-gradient(ellipse at center, rgba(0, 255, 159,0.04) 0%, transparent 60%);
+  background: radial-gradient(ellipse at center, var(--contact-glow) 0%, transparent 60%);
   padding: 80px 6vw;
 }
 .contact-content { position: relative; z-index: 2; }
@@ -391,8 +399,7 @@ onUnmounted(() => {
   left: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  filter: drop-shadow(0 0 20px rgba(0, 255, 159,0.4));
-  opacity: 0.8;
+  opacity: 0.9;
   width: 600px;
   height: 300px;
 }

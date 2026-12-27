@@ -2,23 +2,38 @@
   <nav class="navbar">
     <!-- Logo -->
     <div class="logo">
-      <img src="@/assets/Oi.gif" alt="Kelan Security Logo" class="logo-img" />
+      <img src="@/assets/logo.png" alt="Kelan Security Logo" class="logo-img" />
       <span class="logo-text">KELAN SECURITY</span>
     </div>
 
-    <!-- Right actions -->
-    <div class="nav-actions glass-nav">
-      <a href="#product" class="nav-link mono" @click.prevent="scrollTo('product')">Platform</a>
-      <a href="#enforcement" class="nav-link mono" @click.prevent="scrollTo('enforcement')">Kelan Pro</a>
-      <a href="#pricing" class="nav-link mono" @click.prevent="scrollTo('pricing')">Licensing</a>
-      <a href="#docs" class="nav-link mono" @click.prevent="scrollTo('docs')">Deployment</a>
-      <GlowButton label="Request access" variant="pill" @click="scrollTo('contact')" class="nav-contact-btn" />
+    <!-- Right side: nav links + always-visible theme toggle -->
+    <div class="nav-right">
+      <div class="nav-actions glass-nav">
+        <a href="#product" class="nav-link mono" @click.prevent="scrollTo('product')">Platform</a>
+        <a href="#enforcement" class="nav-link mono" @click.prevent="scrollTo('enforcement')">Kelan Pro</a>
+        <a href="#pricing" class="nav-link mono" @click.prevent="scrollTo('pricing')">Licensing</a>
+        <a href="#docs" class="nav-link mono" @click.prevent="scrollTo('docs')">Deployment</a>
+        <GlowButton label="Request access" variant="pill" @click="scrollTo('contact')" class="nav-contact-btn" />
+      </div>
+
+      <button
+        type="button"
+        class="theme-toggle-pill mono"
+        :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        @click="toggleTheme"
+      >
+        <span class="toggle-dot"></span>
+        <span>{{ theme === 'dark' ? 'Light' : 'Dark' }}</span>
+      </button>
     </div>
   </nav>
 </template>
 
 <script setup lang="ts">
 import GlowButton from '@/components/ui/GlowButton.vue'
+import { useTheme } from '@/composables/useTheme'
+
+const { theme, toggleTheme } = useTheme()
 
 const scrollTo = (id: string) => {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -30,7 +45,7 @@ const scrollTo = (id: string) => {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
   padding: 24px 48px;
-  background: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, transparent 100%);
+  background: var(--nav-top-grad);
 }
 
 .logo {
@@ -72,18 +87,56 @@ const scrollTo = (id: string) => {
   margin-left: 6px; vertical-align: middle;
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .nav-actions { 
   display: flex; align-items: center; gap: 40px; 
 }
 
 .glass-nav {
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--bg-nav);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 255, 159, 0.1);
+  border: 1px solid var(--border-accent);
   padding: 8px 8px 8px 32px;
   border-radius: 100px;
-  box-shadow: inset 0 0 10px rgba(0, 255, 159, 0.05);
+  box-shadow: inset 0 0 10px rgba(var(--accent-rgb), 0.05);
+}
+
+.theme-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-card);
+  color: var(--text-primary);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.theme-toggle-pill:hover {
+  border-color: var(--green-primary);
+  color: var(--green-bright);
+  transform: translateY(-1px);
+}
+
+.toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green-primary);
 }
 
 .nav-link {

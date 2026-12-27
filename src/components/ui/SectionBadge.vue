@@ -20,13 +20,13 @@ defineProps<{ text: string }>()
   margin-bottom: 24px;
   
   /* Glassmorphism Pill */
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--badge-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--badge-border);
   padding: 6px 16px;
   border-radius: 100px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  box-shadow: var(--shadow-soft);
 }
 
 .section-badge :deep(svg) {

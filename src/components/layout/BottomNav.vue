@@ -129,24 +129,24 @@ onUnmounted(() => {
   align-items: center; 
   gap: 12px;
   padding: 8px 16px;
-  background: rgba(8, 10, 15, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--bg-nav-bottom);
+  border: 1px solid var(--border-card);
   border-radius: 100px;
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   box-shadow: 
-    0 16px 40px rgba(0, 0, 0, 0.6), 
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 0 0 1px rgba(20, 184, 166, 0.03);
+    var(--shadow-hover), 
+    var(--glass-highlight),
+    0 0 0 1px rgba(var(--green-rgb), 0.03);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .bottom-nav-inner:hover {
-  border-color: rgba(20, 184, 166, 0.2);
+  border-color: rgba(var(--green-rgb), 0.2);
   box-shadow: 
-    0 20px 48px rgba(0, 0, 0, 0.7), 
-    inset 0 1px 0 rgba(20, 184, 166, 0.1),
-    0 0 15px rgba(20, 184, 166, 0.05);
+    var(--shadow-hover), 
+    inset 0 1px 0 rgba(var(--green-rgb), 0.1),
+    0 0 15px rgba(var(--green-rgb), 0.05);
 }
 
 .nav-dot {
@@ -177,8 +177,8 @@ onUnmounted(() => {
   position: absolute;
   top: 0;
   bottom: 0;
-  background: rgba(20, 184, 166, 0.08);
-  border: 1px solid rgba(20, 184, 166, 0.15);
+  background: var(--green-ghost);
+  border: 1px solid rgba(var(--green-rgb), 0.15);
   border-radius: 100px;
   transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
   pointer-events: none;
@@ -203,7 +203,7 @@ onUnmounted(() => {
 }
 
 .bottom-nav-item:hover { 
-  color: #FFF; 
+  color: var(--text-heading); 
 }
 
 .bottom-nav-item.active {

@@ -36,7 +36,7 @@ const stats = reactive([
 <style scoped>
 .stats-section {
   padding: 80px 6vw;
-  background: linear-gradient(to bottom, transparent, rgba(13,21,13,0.3), transparent);
+  background: var(--stats-band-grad);
   position: relative; overflow: hidden;
 }
 .stats-grid {

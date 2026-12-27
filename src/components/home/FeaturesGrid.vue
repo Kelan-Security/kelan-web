@@ -26,12 +26,12 @@
             <svg width="100%" height="120" viewBox="0 0 400 120" class="network-svg">
               <defs>
                 <pattern id="grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
-                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0, 255, 159, 0.03)" stroke-width="1" />
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(var(--accent-rgb), 0.03)" stroke-width="1" />
                 </pattern>
                 <linearGradient id="path-glow" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="rgba(0, 255, 159, 0.1)" />
-                  <stop offset="50%" stop-color="rgba(0, 255, 159, 0.6)" />
-                  <stop offset="100%" stop-color="rgba(0, 255, 159, 0.1)" />
+                  <stop offset="0%" stop-color="rgba(var(--accent-rgb), 0.1)" />
+                  <stop offset="50%" stop-color="rgba(var(--accent-rgb), 0.6)" />
+                  <stop offset="100%" stop-color="rgba(var(--accent-rgb), 0.1)" />
                 </linearGradient>
               </defs>
               <rect width="100%" height="100%" fill="url(#grid-pattern)" />
@@ -39,14 +39,14 @@
               <!-- Connection Paths -->
               <path d="M 50 60 Q 125 15 200 60 T 350 60" fill="none" stroke="url(#path-glow)" stroke-width="2" class="network-path path-1" />
               <path d="M 50 60 Q 125 105 200 60 T 350 60" fill="none" stroke="url(#path-glow)" stroke-width="2" class="network-path path-2" />
-              <path d="M 50 60 H 350" fill="none" stroke="rgba(0, 255, 159, 0.05)" stroke-width="1.5" stroke-dasharray="6 6" />
+              <path d="M 50 60 H 350" fill="none" stroke="rgba(var(--accent-rgb), 0.05)" stroke-width="1.5" stroke-dasharray="6 6" />
               
               <!-- Nodes -->
-              <circle cx="50" cy="60" r="7" fill="#030805" stroke="var(--green-primary)" stroke-width="2" class="node node-pulse" />
-              <circle cx="125" cy="38" r="5" fill="#030805" stroke="rgba(0, 255, 159, 0.5)" stroke-width="1.5" class="node" />
-              <circle cx="200" cy="60" r="8" fill="#030805" stroke="var(--green-primary)" stroke-width="2.5" class="node node-pulse-heavy" />
-              <circle cx="275" cy="82" r="5" fill="#030805" stroke="rgba(0, 255, 159, 0.5)" stroke-width="1.5" class="node" />
-              <circle cx="350" cy="60" r="7" fill="#030805" stroke="var(--green-primary)" stroke-width="2" class="node node-pulse" />
+              <circle cx="50" cy="60" r="7" fill="var(--bg-void)" stroke="var(--green-primary)" stroke-width="2" class="node node-pulse" />
+              <circle cx="125" cy="38" r="5" fill="var(--bg-void)" stroke="rgba(var(--accent-rgb), 0.5)" stroke-width="1.5" class="node" />
+              <circle cx="200" cy="60" r="8" fill="var(--bg-void)" stroke="var(--green-primary)" stroke-width="2.5" class="node node-pulse-heavy" />
+              <circle cx="275" cy="82" r="5" fill="var(--bg-void)" stroke="rgba(var(--accent-rgb), 0.5)" stroke-width="1.5" class="node" />
+              <circle cx="350" cy="60" r="7" fill="var(--bg-void)" stroke="var(--green-primary)" stroke-width="2" class="node node-pulse" />
             </svg>
           </div>
 
@@ -95,19 +95,19 @@
                   <stop offset="100%" stop-color="var(--green-primary)" stop-opacity="0.0" />
                 </linearGradient>
               </defs>
-              <rect width="100%" height="100%" fill="rgba(0,0,0,0.15)" />
-              <line x1="0" y1="45" x2="200" y2="45" stroke="rgba(255,255,255,0.03)" stroke-dasharray="2 2" />
-              <line x1="50" y1="0" x2="50" y2="90" stroke="rgba(255,255,255,0.03)" stroke-dasharray="2 2" />
-              <line x1="100" y1="0" x2="100" y2="90" stroke="rgba(255,255,255,0.03)" stroke-dasharray="2 2" />
-              <line x1="150" y1="0" x2="150" y2="90" stroke="rgba(255,255,255,0.03)" stroke-dasharray="2 2" />
+              <rect width="100%" height="100%" fill="var(--bg-surface)" />
+              <line x1="0" y1="45" x2="200" y2="45" stroke="var(--border-subtle)" stroke-dasharray="2 2" />
+              <line x1="50" y1="0" x2="50" y2="90" stroke="var(--border-subtle)" stroke-dasharray="2 2" />
+              <line x1="100" y1="0" x2="100" y2="90" stroke="var(--border-subtle)" stroke-dasharray="2 2" />
+              <line x1="150" y1="0" x2="150" y2="90" stroke="var(--border-subtle)" stroke-dasharray="2 2" />
               
               <!-- Anomaly Line -->
-              <path d="M 0 65 Q 30 60 60 75 T 100 20 T 140 80 T 200 70" fill="none" stroke="rgba(0, 255, 159, 0.4)" stroke-width="1.5" />
+              <path d="M 0 65 Q 30 60 60 75 T 100 20 T 140 80 T 200 70" fill="none" stroke="rgba(var(--accent-rgb), 0.4)" stroke-width="1.5" />
               <path d="M 0 65 Q 30 60 60 75 T 100 20 T 140 80 T 200 70 L 200 90 L 0 90 Z" fill="url(#wave-grad)" />
               
               <!-- Anomaly Pulse Dot -->
-              <circle cx="100" cy="20" r="4" fill="#FF3B30" class="anomaly-dot" />
-              <circle cx="100" cy="20" r="10" fill="none" stroke="#FF3B30" stroke-width="1.5" class="anomaly-ring" />
+              <circle cx="100" cy="20" r="4" fill="var(--status-alert-alt)" class="anomaly-dot" />
+              <circle cx="100" cy="20" r="10" fill="none" stroke="var(--status-alert-alt)" stroke-width="1.5" class="anomaly-ring" />
               
               <!-- Scanning Bar -->
               <line x1="0" y1="0" x2="0" y2="90" stroke="var(--green-primary)" stroke-width="1.5" class="scan-bar" />
@@ -133,13 +133,13 @@
               <svg width="90" height="90" viewBox="0 0 100 100" class="shield-svg">
                 <defs>
                   <linearGradient id="shield-gradient" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="rgba(0, 255, 159, 0.2)" />
-                    <stop offset="100%" stop-color="rgba(0, 255, 159, 0.02)" />
+                    <stop offset="0%" stop-color="rgba(var(--accent-rgb), 0.2)" />
+                    <stop offset="100%" stop-color="rgba(var(--accent-rgb), 0.02)" />
                   </linearGradient>
                 </defs>
                 <!-- Target Circle -->
-                <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(0,255,159,0.06)" stroke-width="1" stroke-dasharray="4 3" />
-                <circle cx="50" cy="50" r="39" fill="none" stroke="rgba(0,255,159,0.12)" stroke-width="1.5" />
+                <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(var(--accent-rgb),0.06)" stroke-width="1" stroke-dasharray="4 3" />
+                <circle cx="50" cy="50" r="39" fill="none" stroke="rgba(var(--accent-rgb),0.12)" stroke-width="1.5" />
                 
                 <!-- Shield Vector -->
                 <path d="M 50 22 C 65 22 75 25 75 35 C 75 55 60 72 50 78 C 40 72 25 55 25 35 C 25 25 35 22 50 22 Z" 
@@ -147,7 +147,7 @@
                 
                 <!-- Details -->
                 <path d="M 40 40 Q 50 35 60 40 M 35 50 Q 50 42 65 50 M 42 60 Q 50 52 58 60" 
-                      fill="none" stroke="rgba(0, 255, 159, 0.35)" stroke-width="1.5" stroke-linecap="round" />
+                      fill="none" stroke="rgba(var(--accent-rgb), 0.35)" stroke-width="1.5" stroke-linecap="round" />
               </svg>
               <div class="scanner-laser"></div>
             </div>
@@ -230,10 +230,10 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
 .bento-card:hover {
   translate: 0px -6px;
   scale: 1.015;
-  border-color: rgba(0, 255, 159, 0.25);
+  border-color: rgba(var(--accent-rgb), 0.25);
   box-shadow: 
     0 16px 40px rgba(0, 0, 0, 0.5), 
-    0 0 30px rgba(0, 255, 159, 0.05);
+    0 0 30px rgba(var(--accent-rgb), 0.05);
 }
 
 /* 1.0 Network Intelligence Viz */
@@ -241,7 +241,7 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
   height: 120px; position: relative; margin: 16px 0 24px;
   border: 1px solid var(--border-card);
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-surface);
   overflow: hidden;
 }
 
@@ -289,7 +289,7 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
   margin: 16px 0 20px;
   border: 1px solid var(--border-card);
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-surface);
   position: relative;
   overflow: hidden;
 }
@@ -305,18 +305,18 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   border-radius: 50%;
-  border: 1px solid rgba(0, 255, 159, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: 
-    radial-gradient(circle, transparent 30%, rgba(0, 255, 159, 0.02) 30%, rgba(0, 255, 159, 0.02) 31%, transparent 31%, transparent 60%, rgba(0, 255, 159, 0.02) 60%, rgba(0, 255, 159, 0.02) 61%, transparent 61%),
-    linear-gradient(to right, transparent 49.5%, rgba(0, 255, 159, 0.05) 49.5%, rgba(0, 255, 159, 0.05) 50.5%, transparent 50.5%),
-    linear-gradient(to bottom, transparent 49.5%, rgba(0, 255, 159, 0.05) 49.5%, rgba(0, 255, 159, 0.05) 50.5%, transparent 50.5%);
+    radial-gradient(circle, transparent 30%, rgba(var(--accent-rgb), 0.02) 30%, rgba(var(--accent-rgb), 0.02) 31%, transparent 31%, transparent 60%, rgba(var(--accent-rgb), 0.02) 60%, rgba(var(--accent-rgb), 0.02) 61%, transparent 61%),
+    linear-gradient(to right, transparent 49.5%, rgba(var(--accent-rgb), 0.05) 49.5%, rgba(var(--accent-rgb), 0.05) 50.5%, transparent 50.5%),
+    linear-gradient(to bottom, transparent 49.5%, rgba(var(--accent-rgb), 0.05) 49.5%, rgba(var(--accent-rgb), 0.05) 50.5%, transparent 50.5%);
 }
 
 .radar-sweep {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(0, 255, 159, 0.2) 0deg, transparent 90deg, transparent 360deg);
+  background: conic-gradient(from 0deg, rgba(var(--accent-rgb), 0.2) 0deg, transparent 90deg, transparent 360deg);
   animation: radar-spin 6s linear infinite;
   transform-origin: center;
 }
@@ -329,7 +329,7 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
   position: absolute;
   width: 60px; height: 60px;
   border-radius: 50%;
-  border: 1.5px solid rgba(0, 255, 159, 0.3);
+  border: 1.5px solid rgba(var(--accent-rgb), 0.3);
   animation: radar-ping-expand 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   opacity: 0;
 }
@@ -345,14 +345,14 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
 
 .core-inner {
   width: 8px; height: 8px;
-  background: #030805;
+  background: var(--bg-void);
   border-radius: 50%;
 }
 
 .kernel-status {
   display: flex; align-items: center; gap: 8px;
-  background: rgba(0, 255, 159, 0.06);
-  border: 1px solid rgba(0, 255, 159, 0.15);
+  background: rgba(var(--accent-rgb), 0.06);
+  border: 1px solid rgba(var(--accent-rgb), 0.15);
   padding: 4px 12px;
   border-radius: 100px;
   margin-bottom: 16px;
@@ -380,12 +380,12 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
   display: flex; justify-content: space-between;
   width: 80%;
   font-size: 10px;
-  border-top: 1px solid rgba(255,255,255,0.05);
+  border-top: 1px solid var(--border-subtle);
   padding-top: 12px;
 }
 
 .stats-row .label { color: var(--text-dim); }
-.stats-row .val { color: #FFF; font-weight: 600; }
+.stats-row .val { color: var(--text-heading); font-weight: 600; }
 
 @keyframes radar-spin {
   from { transform: rotate(0deg); }
@@ -408,7 +408,7 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
   height: 90px;
   border: 1px solid var(--border-card);
   border-radius: 8px;
-  background: #000;
+  background: var(--bg-surface-alt);
   margin: 16px 0;
   overflow: hidden;
 }
@@ -429,9 +429,9 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
 .sentinel-alert {
   position: absolute;
   top: 8px; right: 8px;
-  background: rgba(255, 59, 48, 0.15);
-  border: 1px solid rgba(255, 59, 48, 0.3);
-  color: #FF453A;
+  background: rgba(var(--status-alert-rgb), 0.15);
+  border: 1px solid rgba(var(--status-alert-rgb), 0.3);
+  color: var(--status-alert);
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -443,14 +443,14 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
 .alert-dot {
   width: 4px; height: 4px;
   border-radius: 50%;
-  background: #FF453A;
+  background: var(--status-alert);
   animation: blink-dot 0.6s infinite alternate;
 }
 
 .sentinel-badge {
   display: inline-block; padding: 6px 16px;
-  background: rgba(0, 255, 159,0.08);
-  border: 1px solid rgba(0, 255, 159, 0.15);
+  background: rgba(var(--accent-rgb),0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: 100px; font-size: 11px;
   color: var(--green-primary); margin-bottom: 16px;
 }
@@ -465,7 +465,7 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
 }
 
 @keyframes pulse-red-dot {
-  to { r: 6; fill: #FF453A; }
+  to { r: 6; fill: var(--status-alert); }
 }
 
 @keyframes pulse-red-ring {
@@ -489,7 +489,7 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
   position: relative;
   flex-shrink: 0;
   border: 1px solid var(--border-card);
-  background: rgba(0,0,0,0.25);
+  background: var(--bg-surface);
   border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
@@ -552,10 +552,10 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
 .iso-layer {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(4, 12, 8, 0.85);
-  border: 1px solid rgba(0, 255, 159, 0.2);
+  background: var(--iso-layer-bg);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 255, 159, 0.03);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.03);
   display: flex; align-items: flex-end; justify-content: flex-start;
   padding: 12px;
   transform-style: preserve-3d;
@@ -566,39 +566,39 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: rgba(0, 255, 159, 0.4);
+  color: rgba(var(--accent-rgb), 0.4);
   transition: color 0.3s, text-shadow 0.3s;
 }
 
 /* Base stack spacing */
 .startup-layer {
   transform: translateZ(28px);
-  border-color: rgba(0, 255, 159, 0.45);
-  background: rgba(0, 255, 159, 0.05);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.05);
 }
 .startup-layer span.mono { color: var(--green-primary); }
 
 .enterprise-layer {
   transform: translateZ(0px);
-  border-color: rgba(0, 255, 159, 0.25);
+  border-color: rgba(var(--accent-rgb), 0.25);
 }
 
 .defense-layer {
   transform: translateZ(-28px);
-  border-color: rgba(0, 255, 159, 0.15);
+  border-color: rgba(var(--accent-rgb), 0.15);
 }
 
 /* Expanded stack hover */
 .bento-card:hover .startup-layer {
   transform: translateZ(54px);
-  border-color: rgba(0, 255, 159, 0.7);
-  box-shadow: 0 10px 25px rgba(0, 255, 159, 0.15);
+  border-color: rgba(var(--accent-rgb), 0.7);
+  box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.15);
 }
 
 .bento-card:hover .enterprise-layer {
   transform: translateZ(0px);
-  border-color: rgba(0, 255, 159, 0.45);
-  box-shadow: 0 8px 20px rgba(0, 255, 159, 0.08);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.08);
 }
 .bento-card:hover .enterprise-layer span.mono {
   color: var(--green-primary);
@@ -606,8 +606,8 @@ import SectionBadge from '@/components/ui/SectionBadge.vue'
 
 .bento-card:hover .defense-layer {
   transform: translateZ(-54px);
-  border-color: rgba(0, 255, 159, 0.3);
-  box-shadow: 0 5px 15px rgba(0, 255, 159, 0.04);
+  border-color: rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 5px 15px rgba(var(--accent-rgb), 0.04);
 }
 .bento-card:hover .defense-layer span.mono {
   color: var(--green-primary);

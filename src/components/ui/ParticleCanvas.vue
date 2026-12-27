@@ -32,9 +32,18 @@ const createParticles = (canvas: HTMLCanvasElement) => {
   })
 }
 
+const readRgbVar = (name: string, fallback: string) => {
+  const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+  return val || fallback
+}
+
 const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
   if (!isMounted) return
   ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+  const particleRgb = readRgbVar('--canvas-particle-rgb', '255, 255, 255')
+  const lineRgb = readRgbVar('--canvas-line-rgb', '255, 255, 255')
+  const accentRgb = readRgbVar('--canvas-accent-rgb', '20, 184, 166')
   
   const interactionRadius = 200
   
@@ -67,7 +76,7 @@ const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
     const alpha = p.opacity * (0.6 + 0.4 * Math.sin(p.pulse))
     ctx.beginPath()
     ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
-    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`
+    ctx.fillStyle = `rgba(${particleRgb}, ${alpha})`
     ctx.fill()
   })
   
@@ -84,7 +93,7 @@ const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
         ctx.beginPath()
         ctx.moveTo(p1.x, p1.y)
         ctx.lineTo(mouse.x, mouse.y)
-        ctx.strokeStyle = `rgba(20, 184, 166, ${0.15 * (1 - distm / interactionRadius)})`
+        ctx.strokeStyle = `rgba(${accentRgb}, ${0.15 * (1 - distm / interactionRadius)})`
         ctx.lineWidth = 1
         ctx.stroke()
       }
@@ -100,7 +109,7 @@ const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
         ctx.beginPath()
         ctx.moveTo(p1.x, p1.y)
         ctx.lineTo(p2.x, p2.y)
-        ctx.strokeStyle = `rgba(255, 255, 255, ${0.08 * (1 - dist / 100)})`
+        ctx.strokeStyle = `rgba(${lineRgb}, ${0.08 * (1 - dist / 100)})`
         ctx.lineWidth = 0.5
         ctx.stroke()
       }

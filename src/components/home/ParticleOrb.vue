@@ -66,6 +66,7 @@ onMounted(() => {
   const draw = () => {
     if (!isMounted) return
     ctx.clearRect(0, 0, 500, 500)
+    const orbRgb = getComputedStyle(document.documentElement).getPropertyValue('--canvas-orb-rgb').trim() || '255, 255, 255'
     rotY = (rotY + 0.005) % (Math.PI * 2)
 
     // Smooth interoplation for mouse tracking
@@ -98,7 +99,7 @@ onMounted(() => {
       if (alpha > 0) {
         ctx.beginPath()
         ctx.arc(px, py, Math.max(0.1, size), 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`
+        ctx.fillStyle = `rgba(${orbRgb}, ${alpha})`
         ctx.fill()
       }
     })
@@ -128,7 +129,7 @@ onUnmounted(() => {
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--green-rgb), 0.15) 0%, transparent 70%);
   border-radius: 50%; z-index: 1;
   animation: pulse-glow-orb 4s ease-in-out infinite;
   pointer-events: none;

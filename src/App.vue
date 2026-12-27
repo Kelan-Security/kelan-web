@@ -8,6 +8,8 @@
     </router-view>
     <BottomNav />
     <Footer />
+    <!-- Floating animated mascot (right side corner) -->
+    <img src="@/assets/Oi.gif" alt="Kelan Mascot" class="mascot-corner" />
     <!-- Custom cursor -->
     <div class="cursor" ref="cursor"></div>
     <div class="cursor-trail" ref="cursorTrail"></div>
@@ -47,19 +49,39 @@ onMounted(() => {
   position: fixed; border-radius: 50%;
   pointer-events: none; z-index: 9999;
   transform: translate(-50%, -50%);
-  mix-blend-mode: screen;
+  mix-blend-mode: var(--cursor-blend);
   left: -100px; top: -100px;
 }
 .cursor {
   width: 8px; height: 8px;
   background: var(--green-primary);
-  box-shadow: 0 0 8px rgba(0, 255, 159,0.8);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.8);
 }
 .cursor-trail {
   width: 24px; height: 24px;
-  border: 1px solid rgba(0, 255, 159,0.4);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
   transition: width 0.15s, height 0.15s;
 }
+.mascot-corner {
+  position: fixed;
+  right: 20px;
+  bottom: 12px;
+  width: 140px;
+  height: auto;
+  z-index: 90;
+  pointer-events: none;
+  object-fit: contain;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .mascot-corner {
+    right: 10px;
+    bottom: 84px;
+    width: 84px;
+  }
+}
+
 .fade-enter-active, .fade-leave-active { transition: opacity 0.3s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 </style>

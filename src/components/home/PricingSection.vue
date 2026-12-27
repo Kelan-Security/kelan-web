@@ -130,7 +130,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: var(--green-primary);
-  color: #000;
+  color: var(--text-on-accent);
   font-family: monospace;
   font-size: 10px;
   font-weight: 700;
@@ -142,7 +142,7 @@
 .price-tier-label {
   font-family: monospace;
   font-size: 11px;
-  color: #6B7A6B;
+  color: var(--text-muted);
   letter-spacing: 0.15em;
   margin-bottom: 16px;
 }
@@ -150,7 +150,7 @@
 .price-amount {
   font-size: 48px;
   font-weight: 900;
-  color: #FFF;
+  color: var(--text-heading);
   line-height: 1;
   margin-bottom: 4px;
 }
@@ -158,17 +158,17 @@
 .price-inr {
   font-family: monospace;
   font-size: 12px;
-  color: #6B7A6B;
+  color: var(--text-muted);
   margin-bottom: 24px;
 }
 
 .price-desc {
   font-size: 14px;
-  color: #6B7A6B;
+  color: var(--text-muted);
   line-height: 1.6;
   margin-bottom: 24px;
   padding-bottom: 24px;
-  border-bottom: 1px solid rgba(0, 255, 159,0.1);
+  border-bottom: 1px solid rgba(var(--accent-rgb),0.1);
   flex-grow: 1;
 }
 
@@ -178,7 +178,7 @@
 
 .price-feat {
   font-size: 13px;
-  color: #6B7A6B;
+  color: var(--text-muted);
   line-height: 2.2;
 }
 
@@ -194,24 +194,24 @@
 }
 
 .price-btn-outline {
-  border: 1px solid rgba(0, 255, 159,0.35);
+  border: 1px solid rgba(var(--accent-rgb),0.35);
   color: var(--green-primary);
   background: transparent;
 }
 
 .price-btn-outline:hover {
-  background: rgba(0, 255, 159,0.08);
+  background: rgba(var(--accent-rgb),0.08);
   border-color: var(--green-primary);
 }
 
 .price-btn-primary {
   background: var(--green-primary);
-  color: #000;
+  color: var(--text-on-accent);
   font-weight: 700;
 }
 
 .price-btn-primary:hover {
-  background: #2ee010;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -225,8 +225,8 @@
   gap: 24px;
 }
 
-.pilot-title { font-size: 18px; font-weight: 700; color: #FFF; margin-bottom: 4px; }
-.pilot-sub { font-size: 14px; color: #6B7A6B; }
+.pilot-title { font-size: 18px; font-weight: 700; color: var(--text-heading); margin-bottom: 4px; }
+.pilot-sub { font-size: 14px; color: var(--text-muted); }
 
 @media (max-width: 1024px) {
   .pricing-grid { grid-template-columns: repeat(2, 1fr); }

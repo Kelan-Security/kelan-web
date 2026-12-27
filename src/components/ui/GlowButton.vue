@@ -22,20 +22,20 @@ defineEmits(['click'])
   font-weight: 500;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   /* Default: frosted glass */
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--btn-glass-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--btn-glass-border);
   color: var(--text-primary);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-soft);
   position: relative;
   overflow: hidden;
 }
 
 .glass-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+  background: var(--btn-glass-hover);
+  border-color: var(--btn-glass-border-hover);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
   transform: translateY(-2px);
 }
 
@@ -45,35 +45,35 @@ defineEmits(['click'])
 
 .glass-btn.solid {
   padding: 16px 36px;
-  background: var(--text-primary);
-  color: #000;
+  background: var(--btn-solid-bg);
+  color: var(--btn-solid-fg);
   border: none;
-  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-soft);
 }
 .glass-btn.solid:hover {
-  background: #FFF;
-  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+  background: var(--btn-solid-hover);
+  box-shadow: var(--glass-shadow);
 }
 
 .glass-btn.outline {
   padding: 14px 32px;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--border-active);
   color: var(--text-primary);
   box-shadow: none;
 }
 .glass-btn.outline:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: var(--btn-glass-bg);
+  border-color: var(--btn-glass-border-hover);
 }
 
 .btn-dot {
   width: 16px; height: 16px; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--btn-dot-bg);
   transition: all 0.3s;
 }
 .glass-btn:hover .btn-dot {
-  background: #FFF;
+  background: var(--btn-dot-hover);
   transform: scale(1.1);
 }
 </style>
